@@ -1,0 +1,673 @@
+<title>Nossa Igreja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: institucional e sereno. Barra utilitária, cabeçalho branco, hero de largura total com
+   luz de vitral ilustrada, cartões de acesso rápido sobrepostos, depois secções com muito ar. */
+:root{
+  --bg:#ffffff; --surface:#f2f5f6; --raised:#ffffff; --ink:#1c2328; --muted:#56636c;
+  --line:#dbe2e6; --accent:#1b5e7a; --accent-hover:#144a61; --accent-ink:#ffffff; --accent-soft:#e5eff3;
+  --warm:#b98a2e;
+  --scene-a:#0c1824; --scene-b:#1a2d40; --scene-c:#2c3a4c; --scene-ink:#ffffff; --scene-muted:#c9d3db;
+  --art-s:32%; --art-l1:90%; --art-l2:80%; --art-stroke:#1c3a49;
+  --shadow:0 1px 2px #0c18240f,0 8px 24px #0c18240d;
+  --display:'Newsreader',Georgia,'Times New Roman',serif;
+  --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --step-0:1rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.25rem; --step-4:clamp(2.6rem,6vw,4.4rem);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1417; --surface:#151c20; --raised:#1a2328; --ink:#e7ecef; --muted:#9eabb4;
+  --line:#2a363d; --accent:#78b8d3; --accent-hover:#9acbe0; --accent-ink:#0b1a21; --accent-soft:#16313d;
+  --warm:#d9b062; --art-s:28%; --art-l1:22%; --art-l2:16%; --art-stroke:#cfe3ec;
+  --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1417; --surface:#151c20; --raised:#1a2328; --ink:#e7ecef; --muted:#9eabb4;
+  --line:#2a363d; --accent:#78b8d3; --accent-hover:#9acbe0; --accent-ink:#0b1a21; --accent-soft:#16313d;
+  --warm:#d9b062; --art-s:28%; --art-l1:22%; --art-l2:16%; --art-stroke:#cfe3ec;
+  --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--step-0)/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:var(--step-1);color:var(--muted);max-width:56ch;line-height:1.55}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.4em;border-radius:999px;font:600 .95rem/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-hover);color:var(--accent-ink)}
+.btn.outline{border-color:var(--line);color:var(--ink);background:var(--raised)}
+.btn.outline:hover{border-color:var(--accent);color:var(--accent)}
+.textlink{display:inline-flex;align-items:center;gap:.4em;font-weight:600;text-decoration:none}
+.textlink svg{transition:transform .2s}
+.textlink:hover svg{transform:translateX(3px)}
+
+/* Barra utilitária + cabeçalho */
+.utility{background:var(--surface);border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.utility .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:7px}
+.utility a{color:var(--muted);text-decoration:none}
+.utility a:hover{color:var(--accent)}
+.utility nav{display:flex;gap:18px;flex-wrap:wrap}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:24px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
+.logo svg{width:34px;height:34px;color:var(--accent);flex:none}
+.logo b{font:500 1.3rem/1.05 var(--display);display:block}
+.logo small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mainnav{display:flex;gap:26px;align-items:center}
+.mainnav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;padding-block:6px;border-bottom:2px solid transparent}
+.mainnav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .9rem var(--body);color:var(--ink);cursor:pointer;align-items:center;gap:8px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--scene-a);color:var(--scene-ink);isolation:isolate}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c1824f2 0%,#0c1824c4 38%,#0c182400 72%)}
+.hero .wrap{padding-block:clamp(72px,11vw,150px) clamp(120px,14vw,190px)}
+.hero .eyebrow{color:#e6c27a}
+.hero h1{font-size:var(--step-4);font-weight:300;max-width:13ch;margin-block:18px 22px}
+.hero h1 em{font-style:italic;color:#f0d9a8}
+.hero p{font-size:var(--step-1);color:var(--scene-muted);max-width:44ch}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .btn.primary{background:#f3e3bd;color:#0c1824}
+.hero .btn.primary:hover{background:#ffffff;color:#0c1824}
+.hero .btn.ghost{border-color:#ffffff59;color:#fff}
+.hero .btn.ghost:hover{border-color:#fff;color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .ray{animation:breathe 9s ease-in-out infinite alternate}
+  .mote{animation:drift 14s linear infinite}
+}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-120px)}}
+
+/* Acesso rápido */
+.quick{position:relative;z-index:2;margin-top:clamp(-110px,-9vw,-70px)}
+.quick .grid{display:grid;grid-template-columns:1.25fr repeat(3,1fr);gap:16px}
+.qcard{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;min-width:0;transition:border-color .2s,transform .2s}
+a.qcard:hover{border-color:var(--accent);transform:translateY(-2px);color:var(--ink)}
+.qcard .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.qcard h3{font-size:var(--step-1);font-weight:500}
+.qcard p{color:var(--muted);font-size:.92rem}
+.qcard.next{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qcard.next .lbl{font:600 .75rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.qcard.next .when{font:400 var(--step-2)/1.1 var(--display)}
+.qcard.next .what{opacity:.9;font-size:.95rem}
+.qcard.next a{color:var(--accent-ink);font-weight:600;font-size:.92rem;margin-top:auto}
+
+/* Secções */
+section.block{padding-block:clamp(64px,9vw,112px)}
+section.tint{background:var(--surface)}
+.head{display:grid;gap:14px;margin-bottom:44px;max-width:720px}
+.head h2{font-size:var(--step-3)}
+.head.row{max-width:none;grid-template-columns:1fr auto;align-items:end}
+
+/* Versículo */
+.verse{text-align:center;padding-block:clamp(56px,8vw,96px);border-block:1px solid var(--line)}
+.verse blockquote{margin:0 auto;max-width:30ch;font:300 clamp(1.6rem,3.6vw,2.5rem)/1.3 var(--display);font-style:italic}
+.verse cite{display:block;margin-top:20px;font:600 .8rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-style:normal}
+.verse .small{margin-top:10px;font-size:.8rem;color:var(--muted)}
+
+/* Quem somos */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.split > *{min-width:0}
+.art{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:16px;overflow:hidden;background:var(--scene-b)}
+.art svg{width:100%;height:100%;display:block}
+.art figcaption{position:absolute;left:20px;top:18px;right:20px;font:italic 300 1.15rem/1.3 var(--display);color:#f3e3bd}
+.prose{display:grid;gap:18px}
+.prose p{color:var(--muted);max-width:60ch}
+.values{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;border-top:1px solid var(--line);padding-top:26px}
+.values strong{display:block;font:500 1.15rem var(--display);margin-bottom:2px}
+.values span{color:var(--muted);font-size:.92rem}
+
+/* Crenças */
+.beliefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.beliefs details{border-top:1px solid var(--line)}
+.beliefs details:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+.beliefs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;font:400 var(--step-1)/1.3 var(--display)}
+.beliefs summary::-webkit-details-marker{display:none}
+.beliefs summary .pm{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--accent);transition:transform .25s}
+.beliefs details[open] .pm{transform:rotate(45deg)}
+.beliefs .body{padding-bottom:24px;color:var(--muted);display:grid;gap:8px;max-width:58ch}
+.beliefs .ref{font-size:.82rem;font-weight:600;color:var(--accent);letter-spacing:.02em}
+
+/* Primeira visita */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:22px;border-top:2px solid var(--accent);display:grid;gap:8px;align-content:start}
+.steps li::before{content:"Passo " counter(s);font:600 .74rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.steps h3{font-size:var(--step-1);font-weight:500}
+.steps p{color:var(--muted);font-size:.95rem}
+
+/* Horários */
+.schedule{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,80px);align-items:start}
+.schedule > *{min-width:0}
+.times{list-style:none;margin:0;padding:0;background:var(--raised);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.times li{display:grid;grid-template-columns:130px 70px 1fr;gap:16px;align-items:baseline;padding:20px 24px;border-top:1px solid var(--line)}
+.times li:first-child{border-top:0}
+.times .day{font-weight:600}
+.times .t{font:500 1.35rem var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.times .n b{display:block;font-weight:600}
+.times .n span{color:var(--muted);font-size:.9rem}
+.times li.is-next{background:var(--accent-soft)}
+.times .n .badge{color:var(--accent-ink)}
+.badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 .68rem/1.5 var(--body);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.place{display:grid;gap:16px}
+.place .addr{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.place .addr svg{color:var(--accent);margin-top:3px}
+
+/* Ministérios */
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mcard{display:flex;flex-direction:column;background:var(--raised);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.mcard .pic{aspect-ratio:16/10;max-width:100%;display:grid;place-items:center;color:var(--art-stroke);
+  background:radial-gradient(120% 90% at 85% 10%,hsl(var(--h) var(--art-s) calc(var(--art-l1) + 4%)),transparent 60%),linear-gradient(150deg,hsl(var(--h) var(--art-s) var(--art-l1)),hsl(calc(var(--h) + 30) var(--art-s) var(--art-l2)))}
+.mcard .pic svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.mcard .txt{padding:22px 24px 26px;display:grid;gap:8px}
+.mcard h3{font-size:var(--step-2);font-weight:400}
+.mcard p{color:var(--muted);font-size:.95rem}
+.mcard .meta{font-size:.82rem;color:var(--accent);font-weight:600}
+
+/* Eventos e mensagens */
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+.two > *{min-width:0}
+.events{list-style:none;margin:0;padding:0;display:grid}
+.events li{display:grid;grid-template-columns:76px 1fr;gap:20px;padding-block:22px;border-top:1px solid var(--line);align-items:center}
+.events li:last-child{border-bottom:1px solid var(--line)}
+.events .d{text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 0;background:var(--raised)}
+.events .d b{display:block;font:400 1.9rem/1 var(--display);font-variant-numeric:tabular-nums}
+.events .d span{font:600 .7rem var(--body);letter-spacing:.14em;color:var(--accent)}
+.events h3{font-size:var(--step-1);font-weight:500}
+.events p{color:var(--muted);font-size:.9rem}
+.watch{background:var(--scene-a);color:var(--scene-ink);border-radius:16px;overflow:hidden;display:grid}
+.watch .screen{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;background:radial-gradient(60% 80% at 70% 30%,#e6c27a40,transparent 70%),linear-gradient(160deg,var(--scene-b),var(--scene-a))}
+.watch .screen a{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;border:1px solid #ffffff59;color:#fff;transition:background .2s}
+.watch .screen a:hover{background:#ffffff38}
+.watch .screen svg{width:30px;height:30px}
+.watch .txt{padding:24px 26px 28px;display:grid;gap:10px}
+.watch h3{font-size:var(--step-2);font-weight:300}
+.watch p{color:var(--scene-muted);font-size:.95rem}
+.watch .textlink{color:#f0d9a8}
+
+/* Oração e ofertas */
+.care{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,40px);display:grid;gap:18px;align-content:start;min-width:0}
+.panel h3{font-size:var(--step-2);font-weight:400}
+.panel > p{color:var(--muted)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.88rem;display:grid;gap:6px}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted)}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.result{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:18px;display:grid;gap:12px}
+.result pre{margin:0;white-space:pre-wrap;font:inherit;font-size:.92rem;color:var(--ink)}
+.result .row{display:flex;gap:10px;flex-wrap:wrap}
+.give{display:grid;gap:12px}
+.give .item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.give .k{font:600 .74rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.give .v{grid-column:1;font-variant-numeric:tabular-nums;font-weight:600;word-break:break-all}
+.give button{grid-row:1/3;grid-column:2}
+.copy{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--ink);font:600 .82rem var(--body);cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.note{font-size:.82rem;color:var(--muted)}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.contact .c{display:grid;gap:8px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--raised);align-content:start}
+.contact .c svg{color:var(--accent);width:26px;height:26px}
+.contact .c h3{font-size:var(--step-1);font-weight:500}
+.contact .c p{color:var(--muted);word-break:break-word}
+
+/* Rodapé */
+footer{background:var(--scene-a);color:var(--scene-muted);padding-block:64px 32px;font-size:.92rem}
+footer .top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+footer .top > *{min-width:0}
+footer h4{font:600 .76rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:var(--scene-muted);text-decoration:none}
+footer a:hover{color:#fff}
+footer .logo{color:#fff}
+footer .logo svg{color:#e6c27a}
+footer .logo small{color:var(--scene-muted)}
+footer .about{margin-top:16px;max-width:36ch}
+footer .bottom{margin-top:48px;padding-top:24px;border-top:1px solid #ffffff1f;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem}
+
+@media (max-width:980px){
+  .quick .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:32px}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .schedule,.two,.split{grid-template-columns:1fr}
+  .art{aspect-ratio:16/10}
+  footer .top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .mainnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+  .mainnav.open{display:flex}
+  .mainnav a{padding:14px clamp(16px,4vw,40px);border-bottom:0}
+  .site-header .btn.primary{display:none}
+}
+@media (max-width:640px){
+  .quick .grid,.steps,.mgrid,.care,.contact,.beliefs,.values{grid-template-columns:1fr}
+  .beliefs details:nth-last-child(2){border-bottom:0}
+  .head.row{grid-template-columns:1fr}
+  .times li{grid-template-columns:1fr auto;gap:2px 12px}
+  .times .day{grid-column:1}
+  .times .t{grid-column:2;grid-row:1}
+  .times .n{grid-column:1/3}
+  footer .top{grid-template-columns:1fr}
+  .hero::after{background:linear-gradient(180deg,#0c1824e6,#0c1824b3)}
+  .qcard:not(.next){display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding:16px 18px}
+  .qcard:not(.next) .ic{grid-row:1/3}
+  .utility .tag{display:none}
+}
+</style>
+<!--/head-->
+
+<div class="utility"><div class="wrap">
+  <span class="tag" data-bind="city"></span>
+  <nav aria-label="Ligações rápidas">
+    <a href="#oracao">Pedido de oração</a>
+    <a href="#contacto">Contacto</a>
+    <a data-href="facebook" target="_blank" rel="noopener">Facebook</a>
+  </nav>
+</div></div>
+
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Início">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 29V14a10 10 0 0 1 20 0v15z"/><path d="M16 8.5v14M11.5 13.5h9"/><path d="M3 29h26"/></svg>
+    <span><b data-bind="name"></b><small data-bind="tagline"></small></span>
+  </a>
+  <nav class="mainnav" id="mainnav" aria-label="Principal">
+    <a href="#sobre">Quem somos</a>
+    <a href="#crencas">Em que cremos</a>
+    <a href="#horarios">Horários</a>
+    <a href="#ministerios">Ministérios</a>
+    <a href="#eventos">Agenda</a>
+  </nav>
+  <a class="btn primary" href="#visita">Planear visita</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+</div></header>
+
+<main id="inicio">
+  <section class="hero">
+    <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1824"/><stop offset=".65" stop-color="#1a2d40"/><stop offset="1" stop-color="#2a3546"/></linearGradient>
+        <radialGradient id="glass" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fff6e0"/><stop offset=".45" stop-color="#f3d79a"/><stop offset="1" stop-color="#c98f3c"/></radialGradient>
+        <linearGradient id="beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset=".7" stop-color="#ffe7b0" stop-opacity=".08"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></linearGradient>
+        <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6d999" stop-opacity=".4"/><stop offset="1" stop-color="#f6d999" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="40"/></filter>
+      </defs>
+      <rect width="1200" height="640" fill="url(#sky)"/>
+      <path d="M800 470V215a110 110 0 0 1 220 0v255z" fill="#f3d79a" filter="url(#glow)" opacity=".55"/>
+      <g class="ray"><path d="M820 225 L1000 225 L640 640 L60 640 Z" fill="url(#beam)" filter="url(#soft)"/></g>
+      <ellipse cx="380" cy="612" rx="360" ry="36" fill="url(#pool)"/>
+      <path d="M800 470V215a110 110 0 0 1 220 0v255z" fill="url(#glass)"/>
+      <g stroke="#0c1824" stroke-linecap="square"><path d="M910 108v362" stroke-width="12"/><path d="M800 260h220" stroke-width="12"/><path d="M800 380h220" stroke-width="5" opacity=".7"/></g>
+      <path d="M800 470V215a110 110 0 0 1 220 0v255z" fill="none" stroke="#0c1824" stroke-width="14"/>
+      <rect x="784" y="470" width="252" height="14" fill="#0c1824"/>
+      <g fill="#fff3d6"><circle class="mote" cx="700" cy="420" r="1.6" opacity=".7"/><circle class="mote" cx="560" cy="500" r="1.2" opacity=".5" style="animation-delay:-4s"/><circle class="mote" cx="760" cy="540" r="1.4" opacity=".6" style="animation-delay:-8s"/><circle class="mote" cx="430" cy="560" r="1" opacity=".5" style="animation-delay:-2s"/><circle class="mote" cx="640" cy="360" r="1.1" opacity=".5" style="animation-delay:-11s"/></g>
+    </svg>
+    <div class="wrap">
+      <span class="eyebrow">Bem-vindo a casa</span>
+      <h1>Venha como está. <em>Há lugar para si.</em></h1>
+      <p>Uma igreja onde a Palavra é ensinada com clareza, as famílias são acolhidas e cada pessoa encontra propósito em Jesus Cristo.</p>
+      <div class="actions">
+        <a class="btn primary" href="#visita">Planear a minha visita</a>
+        <a class="btn ghost" href="#mensagens">Ver pregações</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="quick"><div class="wrap"><div class="grid">
+    <div class="qcard next" aria-live="polite">
+      <span class="lbl">Próximo culto</span>
+      <span class="when" id="next-when"></span>
+      <span class="what" id="next-what"></span>
+      <a href="#horarios">Todos os horários →</a>
+    </div>
+    <a class="qcard" href="#visita"><span class="ic" data-icon="door"></span><h3>Primeira visita</h3><p>Saiba o que esperar ao chegar.</p></a>
+    <a class="qcard" href="#oracao"><span class="ic" data-icon="heart"></span><h3>Pedido de oração</h3><p>Partilhe connosco o que carrega.</p></a>
+    <a class="qcard" href="#ofertas"><span class="ic" data-icon="gift"></span><h3>Dízimos e ofertas</h3><p>Contribua para a obra.</p></a>
+  </div></div></div>
+
+  <section class="verse"><div class="wrap">
+    <span class="eyebrow">Versículo do dia</span>
+    <blockquote id="verse-text"></blockquote>
+    <cite id="verse-ref"></cite>
+  </div></section>
+
+  <section class="block" id="sobre"><div class="wrap split">
+    <figure class="art" style="margin:0">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2d40"/><stop offset=".6" stop-color="#3b4a5c"/><stop offset="1" stop-color="#c79a57"/></linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1cc"/><stop offset=".4" stop-color="#f3d28f" stop-opacity=".8"/><stop offset="1" stop-color="#f3d28f" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#dusk)"/>
+        <circle cx="200" cy="330" r="150" fill="url(#sun)"/>
+        <path d="M0 380 C80 350 140 360 200 372 S330 356 400 346 V500 H0Z" fill="#24384a"/>
+        <path d="M0 420 C90 400 170 412 240 420 S350 410 400 404 V500 H0Z" fill="#14222f"/>
+        <g fill="#14222f"><path d="M168 372V300l32-30 32 30v72z"/><path d="M196 270v-38M188 246h16" stroke="#14222f" stroke-width="5"/></g>
+        <path d="M193 372v-26a7 7 0 0 1 14 0v26z" fill="#f3d28f"/>
+        <rect x="178" y="308" width="8" height="14" rx="4" fill="#f3d28f" opacity=".85"/><rect x="214" y="308" width="8" height="14" rx="4" fill="#f3d28f" opacity=".85"/>
+      </svg>
+      <figcaption>“Eu e a minha casa serviremos ao Senhor.” Josué 24:15</figcaption>
+    </figure>
+    <div class="prose">
+      <span class="eyebrow">Quem somos</span>
+      <h2 style="font-size:var(--step-3)">Uma família de fé no coração da cidade</h2>
+      <p>Somos uma comunidade cristã formada por famílias, jovens e crianças que se reúnem para adorar a Deus, aprender a Sua Palavra e servir o próximo.</p>
+      <p>Acreditamos que a igreja é mais do que um edifício. É um lugar onde as pessoas são conhecidas pelo nome, onde se ora uns pelos outros e onde ninguém caminha sozinho.</p>
+      <ul class="values" id="values"></ul>
+    </div>
+  </div></section>
+
+  <section class="block tint" id="crencas"><div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Em que cremos</span>
+      <h2>Os fundamentos da nossa fé</h2>
+      <p class="lede">A nossa fé assenta na Bíblia Sagrada. Estes são os pontos que nos unem.</p>
+    </div>
+    <div class="beliefs" id="beliefs"></div>
+  </div></section>
+
+  <section class="block" id="visita"><div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Primeira visita</span>
+      <h2>O que esperar quando nos visitar</h2>
+      <p class="lede">Sabemos que entrar numa igreja pela primeira vez pode gerar dúvidas. Eis como costuma ser um domingo connosco.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div></section>
+
+  <section class="block tint" id="horarios"><div class="wrap schedule">
+    <div class="place">
+      <span class="eyebrow">Horários e local</span>
+      <h2 style="font-size:var(--step-3)">Junte-se a nós esta semana</h2>
+      <p class="lede">Todas as reuniões são abertas ao público. Chegue uns minutos mais cedo e seja recebido à porta.</p>
+      <p class="addr"><svg class="i" viewBox="0 0 24 24" data-icon-inline="pin"></svg><span data-bind="address"></span></p>
+      <p><a class="textlink" id="maps-link" target="_blank" rel="noopener">Abrir no Google Maps <svg class="i" viewBox="0 0 24 24" data-icon-inline="arrow"></svg></a></p>
+    </div>
+    <ul class="times" id="times"></ul>
+  </div></section>
+
+  <section class="block" id="ministerios"><div class="wrap">
+    <div class="head row">
+      <div style="display:grid;gap:14px">
+        <span class="eyebrow">Ministérios</span>
+        <h2>Há um lugar para cada idade</h2>
+      </div>
+      <a class="textlink" data-href="facebook" target="_blank" rel="noopener">Acompanhe no Facebook <svg class="i" viewBox="0 0 24 24" data-icon-inline="arrow"></svg></a>
+    </div>
+    <div class="mgrid" id="ministries"></div>
+  </div></section>
+
+  <section class="block tint" id="eventos"><div class="wrap two">
+    <div>
+      <div class="head"><span class="eyebrow">Agenda</span><h2>Próximos eventos</h2></div>
+      <ul class="events" id="events"></ul>
+    </div>
+    <div id="mensagens">
+      <div class="head"><span class="eyebrow">Mensagens</span><h2>Pregações</h2></div>
+      <div class="watch">
+        <div class="screen"><a data-href="facebook" target="_blank" rel="noopener" aria-label="Ver pregações no Facebook"><svg class="i" viewBox="0 0 24 24" data-icon-inline="play"></svg></a></div>
+        <div class="txt">
+          <h3>Assista aos cultos e mensagens</h3>
+          <p>As pregações de domingo e as transmissões em direto ficam disponíveis na nossa página do Facebook.</p>
+          <a class="textlink" data-href="facebook" target="_blank" rel="noopener">Ver no Facebook <svg class="i" viewBox="0 0 24 24" data-icon-inline="arrow"></svg></a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" id="oracao"><div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Cuidado e contribuição</span>
+      <h2>Estamos aqui por si</h2>
+    </div>
+    <div class="care">
+      <div class="panel">
+        <h3>Pedido de oração</h3>
+        <p>Escreva o seu pedido. Preparamos a mensagem para enviar à equipa de oração pelo WhatsApp ou Facebook.</p>
+        <form id="prayer-form">
+          <label for="pr-name">O seu nome <input type="text" id="pr-name" placeholder="Opcional" autocomplete="name"></label>
+          <label for="pr-text">Pedido <textarea id="pr-text" required placeholder="Pelo que podemos orar?"></textarea></label>
+          <label class="check" for="pr-private"><input type="checkbox" id="pr-private"> Prefiro que este pedido fique apenas com o pastor.</label>
+          <div><button class="btn primary" type="submit">Preparar pedido</button></div>
+        </form>
+        <div class="result" id="pr-result" hidden>
+          <pre id="pr-msg"></pre>
+          <div class="row" id="pr-actions"></div>
+        </div>
+      </div>
+      <div class="panel" id="ofertas">
+        <h3>Dízimos e ofertas</h3>
+        <p>“Cada um contribua segundo propôs no seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria.” 2 Coríntios 9:7</p>
+        <div class="give" id="give"></div>
+        <p class="note">Após a transferência, envie o comprovativo à tesouraria para registo.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block tint" id="contacto"><div class="wrap">
+    <div class="head"><span class="eyebrow">Contacto</span><h2>Fale connosco</h2></div>
+    <div class="contact" id="contact"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="top">
+    <div>
+      <a class="logo" href="#inicio">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 29V14a10 10 0 0 1 20 0v15z"/><path d="M16 8.5v14M11.5 13.5h9"/><path d="M3 29h26"/></svg>
+        <span><b data-bind="name"></b><small data-bind="tagline"></small></span>
+      </a>
+      <p class="about">Uma família a amar a Deus e ao próximo. Venha como está.</p>
+    </div>
+    <div><h4>Igreja</h4><ul><li><a href="#sobre">Quem somos</a></li><li><a href="#crencas">Em que cremos</a></li><li><a href="#ministerios">Ministérios</a></li></ul></div>
+    <div><h4>Participar</h4><ul><li><a href="#visita">Primeira visita</a></li><li><a href="#horarios">Horários</a></li><li><a href="#eventos">Agenda</a></li><li><a href="#oracao">Pedido de oração</a></li></ul></div>
+    <div><h4>Siga-nos</h4><ul><li><a data-href="facebook" target="_blank" rel="noopener">Facebook</a></li><li><a href="#mensagens">Pregações</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+  </div>
+  <div class="bottom"><span id="copyright"></span><span data-bind="city"></span></div>
+</div></footer>
+
+<script>
+/* ============================================================
+   CONTEÚDO DO SITE: edite apenas este bloco.
+   Os valores com "A preencher" ou marcados [EDITAR] são exemplos.
+   ============================================================ */
+const CONFIG = {
+  name: "Nossa Igreja",                       // [EDITAR] nome oficial
+  tagline: "Igreja Cristã",                   // [EDITAR] denominação ou lema curto
+  city: "Luanda, Angola",                     // [EDITAR]
+  address: "Morada a preencher: rua, bairro, município, Luanda", // [EDITAR]
+  mapsQuery: "Luanda, Angola",                // [EDITAR] morada para o Google Maps
+  facebook: "https://web.facebook.com/profile.php?id=100072271241737",
+  whatsapp: "",                               // [EDITAR] ex.: "244923000000"
+  phone: "",                                  // [EDITAR] ex.: "+244 923 000 000"
+  email: "",                                  // [EDITAR]
+  giving: [                                   // [EDITAR] dados reais da tesouraria
+    { k: "IBAN", v: "AO06 0000 0000 0000 0000 0000 0" },
+    { k: "Multicaixa Express", v: "9xx xxx xxx" },
+    { k: "Titular", v: "Nome da igreja (a preencher)" }
+  ],
+  // dia: 0 = domingo, 1 = segunda, ... 6 = sábado. [EDITAR]
+  services: [
+    { day: 0, time: "08:00", name: "Escola Dominical", note: "Classes para todas as idades" },
+    { day: 0, time: "10:00", name: "Culto de Celebração", note: "Louvor, Palavra e Ceia no 1.º domingo" },
+    { day: 3, time: "18:30", name: "Estudo Bíblico", note: "Ensino e perguntas abertas" },
+    { day: 5, time: "18:30", name: "Culto de Oração", note: "Intercessão pela igreja e pela nação" },
+    { day: 6, time: "16:00", name: "Encontro de Jovens", note: "Dos 15 aos 30 anos" }
+  ],
+  values: [
+    { t: "Palavra", d: "Ensino fiel e prático das Escrituras." },
+    { t: "Oração", d: "Dependemos de Deus em tudo." },
+    { t: "Comunhão", d: "Uma família que cuida uns dos outros." },
+    { t: "Missão", d: "Levar o Evangelho a Angola e ao mundo." }
+  ],
+  beliefs: [
+    { t: "A Bíblia", d: "A Bíblia é a Palavra de Deus, inspirada e suficiente para a fé e a vida.", r: "2 Timóteo 3:16-17" },
+    { t: "Um só Deus", d: "Cremos num só Deus, eternamente existente em três pessoas: Pai, Filho e Espírito Santo.", r: "Mateus 28:19" },
+    { t: "Jesus Cristo", d: "Jesus é o Filho de Deus, que morreu pelos nossos pecados e ressuscitou ao terceiro dia.", r: "1 Coríntios 15:3-4" },
+    { t: "Salvação pela graça", d: "A salvação é um dom de Deus, recebido pela fé em Cristo e não pelas nossas obras.", r: "Efésios 2:8-9" },
+    { t: "O Espírito Santo", d: "O Espírito Santo habita no crente, conduz à verdade e capacita para servir.", r: "João 16:13" },
+    { t: "A Igreja e a esperança", d: "A Igreja é o corpo de Cristo, e aguardamos com esperança a Sua volta.", r: "Atos 1:11" }
+  ],
+  steps: [
+    { t: "Chegada", d: "A equipa de receção espera por si à porta, ajuda a encontrar lugar e responde a dúvidas." },
+    { t: "Louvor", d: "Começamos com cerca de 30 minutos de cânticos, oração e leitura da Bíblia." },
+    { t: "Palavra", d: "Uma mensagem bíblica prática de 40 minutos. As crianças seguem para a sua classe." },
+    { t: "Comunhão", d: "No fim, fique para um café e conhecer o pastor e outras famílias." }
+  ],
+  ministries: [
+    { n: "Louvor", d: "Músicos e cantores que conduzem a igreja em adoração.", m: "Ensaios aos sábados", icon: "music", h: 200 },
+    { n: "Crianças", d: "Ensino bíblico num ambiente seguro, com professores preparados.", m: "Domingos, durante o culto", icon: "child", h: 38 },
+    { n: "Jovens", d: "Uma geração a crescer na fé, na amizade e no propósito.", m: "Sábados, 16:00", icon: "flame", h: 14 },
+    { n: "Mulheres", d: "Encontros de partilha, oração e discipulado entre irmãs.", m: "Mensalmente", icon: "people", h: 330 },
+    { n: "Homens", d: "Formação de maridos, pais e líderes com carácter cristão.", m: "Mensalmente", icon: "book", h: 215 },
+    { n: "Ação Social", d: "Cestas básicas, visitas e apoio a famílias necessitadas.", m: "Campanhas regulares", icon: "hands", h: 150 }
+  ],
+  events: [                                   // [EDITAR] formato AAAA-MM-DD
+    { date: "2026-10-26", t: "Culto de Ação de Graças", p: "Templo principal · 10:00" },
+    { date: "2026-11-08", t: "Conferência de Jovens", p: "Salão da igreja · 15:00" },
+    { date: "2026-11-22", t: "Dia da Família", p: "Culto e almoço partilhado" },
+    { date: "2026-12-24", t: "Celebração de Natal", p: "Templo principal · 18:00" }
+  ],
+  verses: [
+    ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"],
+    ["O Senhor é o meu pastor; nada me faltará.", "Salmo 23:1"],
+    ["Porque Deus amou o mundo de tal maneira que deu o seu Filho unigénito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", "João 3:16"],
+    ["Posso todas as coisas naquele que me fortalece.", "Filipenses 4:13"],
+    ["Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus.", "Isaías 41:10"],
+    ["Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.", "Provérbios 3:5"],
+    ["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "Salmo 46:1"],
+    ["Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.", "Salmo 119:105"],
+    ["Sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", "Romanos 8:28"],
+    ["Sê forte e corajoso; não temas, porque o Senhor teu Deus é contigo por onde quer que andares.", "Josué 1:9"]
+  ]
+};
+
+const ICONS = {
+  door:'<path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3 21h18"/><path d="M14.5 12v.01"/>',
+  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+  gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9C10.5 6 7 5.5 7 7.6 7 9 9.8 9 12 9zm0 0c1.5-3 5-3.5 5-1.4C17 9 14.2 9 12 9z"/>',
+  music:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  child:'<circle cx="12" cy="5.5" r="2.5"/><path d="M12 9v6M7.5 11.5 12 10l4.5 1.5M9.5 21l2.5-6 2.5 6"/>',
+  flame:'<path d="M12 21c-3.6 0-6-2.4-6-5.5 0-3.4 2.6-5.2 3-9.5 2.6 1.3 4.2 3.6 4.2 6.2 1-.5 1.7-1.6 1.9-2.9 1.6 1.5 2.9 3.7 2.9 6.2 0 3.1-2.4 5.5-6 5.5z"/>',
+  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.2A4 4 0 0 1 21 18"/>',
+  book:'<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/>',
+  hands:'<path d="M12 12.5s-3.5-2.2-3.5-4.7A2 2 0 0 1 12 6.6a2 2 0 0 1 3.5 1.2c0 2.5-3.5 4.7-3.5 4.7z"/><path d="M2.5 15.5H6l3.2 2h4.3a1.3 1.3 0 0 0 0-2.6H10"/><path d="M13.5 17.5 19 15a1.4 1.4 0 0 1 1.3 2.4L14 21H6"/>',
+  play:'<path d="M8 5.5v13l11-6.5z"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  phone:'<path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  chat:'<path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7z"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
+  plus:'<path d="M12 6v12M6 12h12"/>',
+  fb:'<path d="M14 8.5h2.5V5H14a4 4 0 0 0-4 4v2H8v3.5h2V21h3.5v-6.5H16l.5-3.5h-3V9.2c0-.4.3-.7.7-.7z"/>'
+};
+const svg = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const DAYS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+const MON = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+document.title = CONFIG.name;
+document.querySelectorAll("[data-bind]").forEach((el) => (el.textContent = CONFIG[el.dataset.bind]));
+document.querySelectorAll('[data-href="facebook"]').forEach((el) => (el.href = CONFIG.facebook));
+document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = svg(el.dataset.icon)));
+document.querySelectorAll("[data-icon-inline]").forEach((el) => (el.innerHTML = ICONS[el.dataset.iconInline]));
+$("#maps-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery);
+$("#copyright").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}. Todos os direitos reservados.`;
+
+// Menu móvel
+const menuBtn = $("#menu-btn"), nav = $("#mainnav");
+menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", (e) => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+// Próximo culto
+function nextService(now = new Date()) {
+  let best = null;
+  CONFIG.services.forEach((s, i) => {
+    const [h, m] = s.time.split(":").map(Number);
+    const d = new Date(now); d.setHours(h, m, 0, 0);
+    let add = (s.day - now.getDay() + 7) % 7;
+    if (add === 0 && d <= now) add = 7;
+    d.setDate(d.getDate() + add);
+    if (!best || d < best.d) best = { d, s, i };
+  });
+  return best;
+}
+const nx = nextService();
+if (nx) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((new Date(nx.d).setHours(0, 0, 0, 0) - today) / 864e5);
+  const label = diff === 0 ? "Hoje" : diff === 1 ? "Amanhã" : `${DAYS[nx.d.getDay()].split("-")[0]}, ${nx.d.getDate()} de ${MONTHS[nx.d.getMonth()]}`;
+  $("#next-when").textContent = `${label} · ${nx.s.time}`;
+  $("#next-what").textContent = nx.s.name;
+}
+
+// Versículo do dia
+const doy = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+const [vt, vr] = CONFIG.verses[doy % CONFIG.verses.length];
+$("#verse-text").textContent = `“${vt}”`;
+$("#verse-ref").textContent = vr;
+
+$("#values").innerHTML = CONFIG.values.map((v) => `<li><strong>${esc(v.t)}</strong><span>${esc(v.d)}</span></li>`).join("");
+$("#beliefs").innerHTML = CONFIG.beliefs.map((b, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(b.t)}<span class="pm">${svg("plus")}</span></summary><div class="body"><p>${esc(b.d)}</p><span class="ref">${esc(b.r)}</span></div></details>`).join("");
+$("#steps").innerHTML = CONFIG.steps.map((s) => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("");
+$("#times").innerHTML = [...CONFIG.services].sort((a, b) => ((a.day + 6) % 7) - ((b.day + 6) % 7) || a.time.localeCompare(b.time))
+  .map((s) => `<li class="${nx && s === nx.s ? "is-next" : ""}"><span class="day">${DAYS[s.day]}</span><span class="t">${esc(s.time)}</span><span class="n"><b>${esc(s.name)}${nx && s === nx.s ? '<span class="badge">Próximo</span>' : ""}</b><span>${esc(s.note)}</span></span></li>`).join("");
+$("#ministries").innerHTML = CONFIG.ministries.map((m) => `<article class="mcard"><div class="pic" style="--h:${m.h}">${svg(m.icon, "")}</div><div class="txt"><span class="meta">${esc(m.m)}</span><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div></article>`).join("");
+
+const todayISO = new Date().toISOString().slice(0, 10);
+const upcoming = CONFIG.events.filter((e) => e.date >= todayISO).sort((a, b) => a.date.localeCompare(b.date));
+$("#events").innerHTML = upcoming.length
+  ? upcoming.map((e) => { const d = new Date(e.date + "T00:00:00"); return `<li><div class="d"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><div><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p></div></li>`; }).join("")
+  : `<li><div></div><p>Sem eventos agendados. Acompanhe as novidades no <a href="${CONFIG.facebook}" target="_blank" rel="noopener">Facebook</a>.</p></li>`;
+
+// Copiar
+async function copyText(text, btn) {
+  const old = btn.innerHTML;
+  try { await navigator.clipboard.writeText(text); btn.innerHTML = "Copiado"; }
+  catch { const r = document.createRange(); const t = btn.closest(".item,.result")?.querySelector(".v,pre"); if (t) { r.selectNodeContents(t); getSelection().removeAllRanges(); getSelection().addRange(r); } btn.innerHTML = "Selecionado, use Ctrl+C"; }
+  setTimeout(() => (btn.innerHTML = old), 2200);
+}
+$("#give").innerHTML = CONFIG.giving.map((g, i) => `<div class="item"><span class="k">${esc(g.k)}</span><span class="v">${esc(g.v)}</span><button class="copy" type="button" data-copy="${i}">${svg("copy")}Copiar</button></div>`).join("");
+$("#give").addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copyText(CONFIG.giving[b.dataset.copy].v, b); });
+
+// Pedido de oração
+$("#prayer-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#pr-name").value.trim(), text = $("#pr-text").value.trim();
+  if (!text) return;
+  const msg = `Pedido de oração${name ? " de " + name : ""}${$("#pr-private").checked ? " (apenas para o pastor)" : ""}:\n\n${text}`;
+  $("#pr-msg").textContent = msg;
+  const acts = [];
+  if (CONFIG.whatsapp) acts.push(`<a class="btn primary" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${svg("chat")}Enviar pelo WhatsApp</a>`);
+  acts.push(`<button class="copy" type="button" id="pr-copy">${svg("copy")}Copiar texto</button>`);
+  acts.push(`<a class="btn outline" href="${CONFIG.facebook}" target="_blank" rel="noopener">Abrir Facebook</a>`);
+  $("#pr-actions").innerHTML = acts.join("");
+  $("#pr-copy").addEventListener("click", (ev) => copyText(msg, ev.currentTarget));
+  $("#pr-result").hidden = false;
+});
+
+// Contacto
+const contacts = [
+  { icon: "pin", t: "Visite-nos", d: esc(CONFIG.address), link: `<a class="textlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}" target="_blank" rel="noopener">Ver no mapa ${svg("arrow")}</a>` },
+  { icon: "phone", t: "Ligue ou escreva", d: [CONFIG.phone, CONFIG.email].filter(Boolean).map(esc).join("<br>") || "Telefone e e-mail a preencher", link: CONFIG.whatsapp ? `<a class="textlink" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp ${svg("arrow")}</a>` : "" },
+  { icon: "fb", t: "Redes sociais", d: "Novidades, fotos e transmissões em direto.", link: `<a class="textlink" href="${CONFIG.facebook}" target="_blank" rel="noopener">Página no Facebook ${svg("arrow")}</a>` }
+];
+$("#contact").innerHTML = contacts.map((c) => `<div class="c">${svg(c.icon)}<h3>${c.t}</h3><p>${c.d}</p>${c.link}</div>`).join("");
+</script>

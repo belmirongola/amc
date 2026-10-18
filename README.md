@@ -1,0 +1,18 @@
+# Site da Igreja
+
+Site institucional em português: próximo culto (calculado automaticamente), versículo do dia,
+quem somos, em que cremos, primeira visita, horários, ministérios, agenda, pregações,
+pedido de oração, dízimos e ofertas, e contactos. Tema claro e escuro, adaptado a telemóvel.
+
+## Editar o conteúdo
+Todo o conteúdo está no bloco `CONFIG` no início do `<script>` em `site/page.html`
+(nome, morada, WhatsApp, horários, ministérios, eventos, dados bancários, versículos).
+Os valores marcados com `[EDITAR]` ou "a preencher" são exemplos.
+
+## Gerar e publicar
+```
+npm run build    # gera dist/index.html
+npm run dev      # gera e serve localmente
+```
+O workflow `.github/workflows/deploy.yml` publica `dist/` no GitHub Pages a cada push para `main`
+(ative em Settings → Pages → Source: GitHub Actions).

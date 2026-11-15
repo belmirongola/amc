@@ -14,5 +14,6 @@ Os valores marcados com `[EDITAR]` ou "a preencher" são exemplos.
 npm run build    # gera dist/index.html
 npm run dev      # gera e serve localmente
 ```
-O workflow `.github/workflows/deploy.yml` publica `dist/` no GitHub Pages a cada push para `main`
-(ative em Settings → Pages → Source: GitHub Actions).
+O deploy é feito pelo Cloudflare Pages (projeto `amc-site`) a cada push para `main`.
+Comando de build: `npm run build`. Pasta de saída: `dist`.
+URL: https://amc-site-dm2.pages.dev

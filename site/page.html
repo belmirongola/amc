@@ -1,7 +1,7 @@
-<title>Ministério Internacional Shalom: igreja cristã em Luanda</title>
+<title>Ministério Apostólico Internacional Shalom: igreja cristã em Luanda</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ministério Internacional Shalom: igreja cristã em Luanda">
-<meta property="og:description" content="Horários de culto, ministérios, agenda e pedidos de oração.">
+<meta property="og:title" content="Ministério Apostólico Internacional Shalom (MAIS)">
+<meta property="og:description" content="Cultos, encontros, congregações, agenda e contactos do MAIS em Luanda.">
 <meta property="og:image" content="img/culto.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +31,8 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0;text-wrap:balance}
 p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
+figure{margin:0}
+[hidden]{display:none!important}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-sm);z-index:100;text-decoration:none}
@@ -59,32 +61,37 @@ button,input,textarea{font:inherit;color:inherit}
 .link{display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color .2s,gap .2s var(--ease)}
 .link:hover{border-color:currentColor;gap:12px}
 .link svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1px solid var(--line-2);border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--ink)}
+.on-navy .chip{border-color:#ffffff40}
+.on-navy .chip:hover{border-color:#fff;background:#ffffff14}
 
 /* Cabeçalho */
 .nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
 .nav.solid{background:#fbfaf7f2;color:var(--ink);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
-.nav__in{height:80px;display:flex;align-items:center;gap:32px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.brand svg{width:30px;height:30px}
-.brand b{font:500 21px/1 var(--serif)}
+.nav__in{height:80px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{display:block;font:500 19px/1.15 var(--serif)}
 .brand small{display:block;font:400 13px/1 var(--sans);opacity:.75;margin-top:4px}
-@media (max-width:480px){.brand b{font-size:17px;white-space:nowrap}.brand small{font-size:12px}.brand svg{width:26px;height:26px}}
-.menu{display:flex;gap:28px}
-.menu a{text-decoration:none;font-size:15px;font-weight:500;opacity:.9;padding-block:6px;border-bottom:1px solid transparent}
+.menu{display:flex;gap:24px}
+.menu a{text-decoration:none;font-size:15px;font-weight:500;opacity:.9;padding-block:6px;border-bottom:1px solid transparent;white-space:nowrap}
 .menu a:hover{opacity:1;border-color:currentColor}
-.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
 .nav:not(.solid) .btn--navy{background:#fff;color:var(--navy)}
-.toggle{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;margin-right:-10px}
+.toggle{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;margin-right:-10px;flex:none}
 .toggle span{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .3s}
-@media (max-width:1020px){
+@media (max-width:1240px){
   .menu,.nav__in>.btn{display:none}
   .toggle{display:block}
   .nav.open{background:var(--bg);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
   .nav.open .menu{display:flex;position:fixed;top:80px;left:0;right:0;bottom:0;height:calc(100dvh - 80px);overflow-y:auto;background:var(--bg);flex-direction:column;gap:0;padding:16px var(--gut) 40px;z-index:60}
-  .nav.open .menu a{font:400 30px/1.2 var(--serif);padding:16px 0;border-bottom:1px solid var(--line)}
+  .nav.open .menu a{font:400 30px/1.2 var(--serif);padding:14px 0;border-bottom:1px solid var(--line)}
   .nav.open .toggle span:first-child{transform:translateY(3.75px) rotate(45deg)}
   .nav.open .toggle span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 }
+@media (max-width:520px){.brand b{font-size:16px;max-width:15em}.brand small{display:none}.brand svg{width:26px;height:26px}.nav__in{gap:12px}}
 
 /* Hero */
 .hero{position:relative;min-height:max(620px,min(94svh,900px));display:flex;align-items:flex-end;color:#fff;background:var(--navy-2);isolation:isolate}
@@ -92,8 +99,8 @@ button,input,textarea{font:inherit;color:inherit}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#0a182bf2 0%,#0a182bb3 38%,#0a182b59 70%,#0a182b80 100%)}
 .hero__in{padding-bottom:clamp(120px,14vw,170px);padding-top:140px}
 .hero .label{color:#ffffffd9}
-.hero h1{font-size:clamp(46px,6.6vw,96px);line-height:1.02;letter-spacing:-.02em;max-width:13ch}
-.hero .lead{font-size:clamp(18px,1.4vw,21px);line-height:1.55;color:#ffffffd9;max-width:44ch;margin-top:24px}
+.hero h1{font-size:clamp(44px,6.4vw,92px);line-height:1.02;letter-spacing:-.02em;max-width:13ch}
+.hero .lead{font-size:clamp(18px,1.4vw,21px);line-height:1.55;color:#ffffffd9;max-width:46ch;margin-top:24px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
 
 /* Barra rápida */
@@ -103,24 +110,24 @@ button,input,textarea{font:inherit;color:inherit}
 .quick__card>div:first-child{border-left:0}
 .quick h3{font:500 14px/1.3 var(--sans);color:var(--muted);margin-bottom:10px}
 .quick .big{font:400 30px/1.1 var(--serif)}
+.quick .big a{text-decoration:none}
 .quick p{color:var(--muted);font-size:15px;margin-top:6px}
-.quick .link{margin-top:10px;font-size:15px}
 @media (max-width:820px){.quick__card{grid-template-columns:1fr}.quick__card>div{border-left:0;border-top:1px solid var(--line);padding:22px 24px}.quick__card>div:first-child{border-top:0}}
 
 /* Quem somos */
 .about{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,112px);align-items:center}
-.about__img{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg-alt)}
+.about__img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg-alt)}
 .about__img img{width:100%;height:100%;object-fit:cover}
 .about .h2{margin-bottom:28px}
-.about p+p{margin-top:16px}
 .about__text>p{color:var(--muted);font-size:18px}
+.about__text>p+p{margin-top:16px}
 .values{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin:40px 0}
 .values li{border-top:1px solid var(--line-2);padding-top:16px}
 .values b{display:block;font:500 21px/1.3 var(--serif);margin-bottom:4px}
 .values span{color:var(--muted);font-size:15px}
 @media (max-width:860px){.about{grid-template-columns:1fr}.about__img{aspect-ratio:4/3}}
 
-/* Visita e horários */
+/* Visita e cultos */
 .visit{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,96px);align-items:start}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
 .steps li{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid var(--line)}
@@ -131,32 +138,76 @@ button,input,textarea{font:inherit;color:inherit}
 .times h3{font-size:30px;margin-bottom:6px}
 .times>p{color:var(--on-navy-2);font-size:15px}
 .times ul{margin-top:24px}
-.times li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-top:1px solid var(--navy-line)}
+.times li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-top:1px solid var(--navy-line)}
 .times .d{font-size:14px;color:var(--on-navy-2)}
-.times .t{font:400 24px/1 var(--serif);grid-row:span 2;align-self:center}
-.times .nm{font-weight:500}
-.times li.today .d::after{content:"Hoje";margin-left:8px;font-size:12px;font-weight:600;color:var(--navy);background:var(--gold);padding:2px 8px;border-radius:99px}
-.times .where{margin-top:24px;padding-top:20px;border-top:1px solid var(--navy-line);font-size:15px;color:var(--on-navy-2)}
+.times .t{font:400 30px/1 var(--serif);grid-row:span 2;align-self:center}
+.times .nm{font-weight:500;font-size:18px}
+.today .d::after{content:"Hoje";margin-left:8px;font-size:12px;font-weight:600;color:var(--navy);background:var(--gold);padding:2px 8px;border-radius:99px}
+.times .where{margin-top:8px;padding-top:20px;border-top:1px solid var(--navy-line);font-size:15px;color:var(--on-navy-2)}
 .times .where a{color:#fff}
-.assumed{font-size:13px;color:var(--on-navy-2);margin-top:16px}
+.times .btn{margin-top:24px;width:100%}
 @media (max-width:960px){.visit{grid-template-columns:1fr}.times{position:static}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
 
-/* Ministérios */
-.mins{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.min{text-decoration:none;display:block}
-.min figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg-alt)}
-.min img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.min:hover img{transform:scale(1.04)}
-.min h3{font-size:26px;margin:20px 0 6px}
-.min p{color:var(--muted);font-size:15px}
-.mins-more{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
-.mins-more li{border-top:1px solid var(--line-2);padding-top:20px;display:grid;grid-template-columns:180px 1fr;gap:16px}
-.mins-more h3{font-size:22px}
-.mins-more p{color:var(--muted);font-size:15px}
-@media (max-width:1020px){.mins{grid-template-columns:repeat(2,1fr);gap:32px 20px}}
-@media (max-width:720px){.mins-more{grid-template-columns:1fr}.mins-more li{grid-template-columns:1fr;gap:4px}}
-@media (max-width:480px){.mins{grid-template-columns:1fr}}
+/* Encontros */
+.meet{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,112px);align-items:center}
+.meet__img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg-alt)}
+.meet__img img{width:100%;height:100%;object-fit:cover}
+.meet .intro{margin-top:20px}
+.meetings{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.meeting{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px}
+.meeting .when{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.meeting .day{font-size:15px;font-weight:500;color:var(--muted)}
+.meeting .hr{font:400 34px/1 var(--serif);color:var(--navy)}
+.meeting h3{font-size:24px;line-height:1.2}
+.meeting.today .day::after{content:"Hoje";margin-left:8px;font-size:12px;font-weight:600;color:var(--navy);background:var(--gold);padding:2px 8px;border-radius:99px}
+@media (max-width:960px){.meet{grid-template-columns:1fr}.meet__img{aspect-ratio:16/9}}
+@media (max-width:520px){.meetings{grid-template-columns:1fr}}
+
+/* Congregações */
+.congs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cong{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .3s,transform .3s var(--ease)}
+.cong:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.cong__img{aspect-ratio:16/10;background:var(--navy);color:#ffffff59;display:grid;place-items:center;overflow:hidden}
+.cong__img img{width:100%;height:100%;object-fit:cover}
+.cong__img svg{width:56px;height:56px}
+.cong__body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cong h3{font-size:26px}
+.cong p{color:var(--muted);font-size:15px}
+.cong .link{margin-top:auto;padding-top:14px;align-self:flex-start;border:0}
+@media (max-width:960px){.congs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.congs{grid-template-columns:1fr}}
+
+/* Página de congregação */
+.cv{padding-top:80px}
+.cv__head{background:var(--navy);color:#fff;padding-block:clamp(56px,7vw,96px)}
+.cv__back{display:inline-flex;align-items:center;gap:8px;color:var(--on-navy-2);text-decoration:none;font-size:15px;margin-bottom:28px}
+.cv__back:hover{color:#fff}
+.cv__back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;transform:scaleX(-1)}
+.cv__head .label{color:var(--on-navy-2)}
+.cv__head h1{font-size:clamp(40px,5vw,72px);line-height:1.05}
+.cv__head .where{color:var(--on-navy-2);font-size:18px;margin-top:16px}
+.cv__acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+.cv__grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start}
+.leader{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.leader__img{aspect-ratio:4/5;background:var(--bg-alt);display:grid;place-items:center;color:var(--line-2)}
+.leader__img img{width:100%;height:100%;object-fit:cover}
+.leader__img svg{width:72px;height:72px}
+.leader__body{padding:24px 28px 28px}
+.leader__body .k{font-size:14px;color:var(--muted)}
+.leader__body h3{font-size:28px;margin-top:4px}
+.prog h2{font-size:clamp(30px,3vw,40px);margin-bottom:24px}
+.prog li{display:grid;grid-template-columns:150px 80px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line-2);align-items:baseline}
+.prog .d{color:var(--muted);font-size:15px}
+.prog .t{font:400 24px/1 var(--serif);color:var(--navy)}
+.prog .nm{font-weight:500}
+.prog .empty{display:block;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.gallery figure{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--bg-alt)}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.note{color:var(--muted);font-size:15px;border:1px dashed var(--line-2);border-radius:var(--r);padding:20px 24px;margin-top:24px}
+@media (max-width:900px){.cv__grid{grid-template-columns:1fr}.leader{max-width:420px}.gallery{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.prog li{grid-template-columns:1fr auto;gap:4px 16px}.prog .t{grid-row:span 2;grid-column:2;align-self:center}.gallery{grid-template-columns:1fr}}
 
 /* Versículo */
 .verse{position:relative;color:#fff;text-align:center;isolation:isolate;padding-block:clamp(110px,14vw,180px);background:var(--navy-2)}
@@ -167,11 +218,11 @@ button,input,textarea{font:inherit;color:inherit}
 .verse blockquote{margin:0 auto;font:400 clamp(28px,3.4vw,46px)/1.25 var(--serif);max-width:28ch;text-wrap:balance}
 .verse cite{display:block;margin-top:28px;font-style:normal;font-weight:500;color:var(--gold)}
 
-/* Crenças */
+/* Doutrina */
 .beliefs-wrap{display:grid;grid-template-columns:4fr 8fr;gap:clamp(40px,6vw,96px)}
 .beliefs-wrap .side{position:sticky;top:120px;align-self:start}
 .beliefs-wrap .side .intro{margin-top:20px}
-.beliefs{display:grid;grid-template-columns:1fr 1fr;gap:48px 48px}
+.beliefs{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .beliefs article{border-top:1px solid var(--line-2);padding-top:24px}
 .beliefs .n{font:400 15px/1 var(--serif);color:var(--gold);display:block;margin-bottom:16px}
 .beliefs h3{font-size:25px;margin-bottom:10px}
@@ -182,17 +233,17 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* Agenda */
 .events{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.event{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:28px;min-height:240px}
+.event{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:28px}
 .event .date{display:flex;align-items:baseline;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .event .date b{font:400 56px/1 var(--serif);color:var(--navy)}
 .event .date span{font-size:15px;color:var(--muted)}
 .event h3{font-size:25px;margin-bottom:6px}
 .event p{color:var(--muted);font-size:15px}
-.event--empty{grid-column:1/-1;min-height:0}
+.event--empty{grid-column:1/-1}
 .sermons{margin-top:24px;background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(32px,4vw,52px);display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
 .sermons h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:8px}
 .sermons p{color:var(--on-navy-2);max-width:52ch}
-@media (max-width:960px){.events{grid-template-columns:1fr}.event{min-height:0}}
+@media (max-width:960px){.events{grid-template-columns:1fr}}
 
 /* Oração */
 .pray{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,112px);align-items:start}
@@ -217,13 +268,11 @@ button,input,textarea{font:inherit;color:inherit}
 .err{color:#a1321f;font-size:14px;margin-top:6px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted);margin:4px 0 24px}
 .check input{width:18px;height:18px;margin-top:3px;accent-color:var(--navy)}
-.form .btn{width:100%}
-.status{font-size:14px;color:#a1321f;margin-top:10px;min-height:1px}
+.form>.btn{width:100%}
 .result{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
 .result pre{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--bg);border-radius:var(--r-sm);padding:16px;margin:0 0 16px}
 .result .acts{display:flex;gap:10px;flex-wrap:wrap}
-.result .acts .btn{width:auto}
-.copy{border:1px solid var(--line-2);background:transparent;border-radius:var(--r-sm);padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.copy{border:1px solid var(--line-2);background:transparent;border-radius:var(--r-sm);padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;min-height:50px}
 .copy:hover{border-color:var(--ink)}
 @media (max-width:900px){.pray{grid-template-columns:1fr}}
 
@@ -231,29 +280,34 @@ button,input,textarea{font:inherit;color:inherit}
 .foot{background:var(--navy-2);color:var(--on-navy);padding-block:clamp(72px,8vw,112px) 40px}
 .foot__top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;padding-bottom:56px;border-bottom:1px solid var(--navy-line)}
 .foot__top h2{font-size:clamp(34px,4vw,56px);line-height:1.08;max-width:16ch}
-.foot__cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-block:56px;border-bottom:1px solid var(--navy-line)}
+.foot__cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-block:56px;border-bottom:1px solid var(--navy-line)}
 .foot h3{font:500 14px/1.3 var(--sans);color:var(--on-navy-2);margin-bottom:16px}
 .foot__cols p,.foot__cols li{font-size:15px;color:#ffffffe6}
 .foot__cols li+li{margin-top:10px}
 .foot__cols a{text-decoration:none;border-bottom:1px solid transparent}
 .foot__cols a:hover{border-color:currentColor}
 .foot .brand{margin:0}
+.social{padding-block:40px;border-bottom:1px solid var(--navy-line)}
+.social__rows{display:grid;gap:18px}
+.social__row{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center}
+.social__row b{font:400 20px/1.2 var(--serif)}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;font-size:14px;color:var(--on-navy-2)}
 .credits{margin-top:14px;font-size:13px;line-height:1.6;color:#ffffff80;max-width:110ch}
 .credits a{color:inherit}
 @media (max-width:900px){.foot__cols{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.social__row{grid-template-columns:1fr;gap:10px}}
 @media (max-width:520px){.foot__cols{grid-template-columns:1fr}}
 
 /* Barra de ação no telemóvel */
 .actionbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:8px;padding:8px;background:var(--navy);border-radius:10px;box-shadow:var(--shadow);transform:translateY(140%);transition:transform .35s var(--ease)}
-.actionbar a{flex:1;min-height:46px}
+.actionbar a{flex:1;min-height:46px;padding:0 12px}
 .actionbar.show{transform:none}
 @media (max-width:720px){.actionbar{display:flex}.foot{padding-bottom:110px}}
 
 /* Movimento */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.min img{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.cong{transition:none}}
 </style>
 <!--/head-->
 <a class="skip" href="#main">Saltar para o conteúdo</a>
@@ -265,14 +319,15 @@ button,input,textarea{font:inherit;color:inherit}
       <span><b data-bind="name"></b><small data-bind="city"></small></span>
     </a>
     <nav class="menu" id="mainnav" aria-label="Principal">
-      <a href="#sobre">Quem somos</a>
-      <a href="#visita">Horários</a>
-      <a href="#ministerios">Ministérios</a>
-      <a href="#crencas">Crenças</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#cultos">Cultos</a>
+      <a href="#encontros">Encontros</a>
+      <a href="#congregacoes">Congregações</a>
+      <a href="#doutrina">Doutrina</a>
       <a href="#agenda">Agenda</a>
-      <a href="#oracao">Oração</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    <a class="btn btn--navy" href="#visita">Planear visita</a>
+    <a class="btn btn--navy" href="#cultos">Planear visita</a>
     <button class="toggle" id="menu-btn" aria-expanded="false" aria-controls="mainnav" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
 </header>
@@ -285,8 +340,8 @@ button,input,textarea{font:inherit;color:inherit}
       <h1>Há lugar para si nesta família.</h1>
       <p class="lead">Adoramos a Deus, estudamos a Bíblia e cuidamos uns dos outros. Venha conhecer-nos este domingo.</p>
       <div class="actions">
-        <a class="btn btn--light" id="hero-cta" href="#visita">Planear a minha visita</a>
-        <a class="btn btn--ghost" href="#sobre">Conhecer a igreja</a>
+        <a class="btn btn--light" id="hero-cta" href="#cultos">Planear a minha visita</a>
+        <a class="btn btn--ghost" href="#sobre">Conhecer o MAIS</a>
       </div>
     </div>
   </section>
@@ -297,45 +352,55 @@ button,input,textarea{font:inherit;color:inherit}
     <div class="wrap about">
       <figure class="about__img reveal"><img src="img/comunidade.webp" width="1000" height="1250" alt="Pessoas reunidas num culto, de pé, a louvar" loading="lazy"></figure>
       <div class="about__text reveal">
-        <p class="label">Quem somos</p>
-        <h2 class="h2">Uma igreja onde ninguém caminha sozinho.</h2>
-        <p>Somos uma comunidade cristã que se reúne para adorar a Deus, estudar a Bíblia e servir o próximo. Há famílias, jovens e crianças, e há sempre lugar para mais um.</p>
-        <p>Acreditamos que a igreja é mais do que um edifício: é um lugar onde as pessoas são conhecidas pelo nome.</p>
+        <p class="label">Sobre nós</p>
+        <h2 class="h2" id="about-title"></h2>
+        <div id="about-body"></div>
         <ul class="values" id="values"></ul>
-        <a class="link" href="#crencas">Em que cremos <svg viewBox="0 0 24 24" aria-hidden="true" data-arrow></svg></a>
+        <a class="link" href="#doutrina">A nossa doutrina <svg viewBox="0 0 24 24" aria-hidden="true" data-arrow></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="sec alt" id="visita">
+  <section class="sec alt" id="cultos">
     <div class="wrap visit">
       <div class="reveal">
         <p class="label">Primeira visita</p>
-        <h2 class="h2">O que esperar num domingo</h2>
+        <h2 class="h2">O que esperar num culto</h2>
         <p class="intro" style="margin-top:20px">Entrar numa igreja nova pode custar. Eis como corre o culto, para chegar à vontade.</p>
         <ol class="steps" id="steps"></ol>
       </div>
-      <aside class="times reveal" id="horarios" aria-labelledby="times-h">
-        <h3 id="times-h">Horários</h3>
-        <p>Todas as atividades são abertas a quem nos queira visitar.</p>
+      <aside class="times reveal" aria-labelledby="times-h">
+        <h3 id="times-h">Cultos</h3>
+        <p>Abertos a todos. Venha como está.</p>
         <ul id="times"></ul>
         <p class="where" id="where"></p>
-        <p class="assumed">Horários a confirmar com a igreja.</p>
+        <a class="btn btn--light" href="#encontros">Ver os encontros</a>
       </aside>
     </div>
   </section>
 
-  <section class="sec" id="ministerios">
+  <section class="sec" id="encontros">
+    <div class="wrap meet">
+      <figure class="meet__img reveal"><img src="img/louvor.webp" width="800" height="1000" alt="Coro a cantar com alegria" loading="lazy"></figure>
+      <div class="reveal">
+        <p class="label">Encontros</p>
+        <h2 class="h2">Encontros da semana</h2>
+        <p class="intro">Além dos cultos, cada grupo tem o seu encontro. Procure o seu e junte-se.</p>
+        <ul class="meetings" id="meetings"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="congregacoes">
     <div class="wrap">
       <div class="head reveal">
         <div>
-          <p class="label">Ministérios</p>
-          <h2 class="h2">Um lugar para cada pessoa servir e crescer</h2>
+          <p class="label">Congregações</p>
+          <h2 class="h2">As nossas congregações</h2>
+          <p class="intro">Escolha uma congregação para ver o líder, o templo, os programas e como chegar.</p>
         </div>
-        <a class="link" data-href="facebook" target="_blank" rel="noopener">Acompanhar no Facebook <svg viewBox="0 0 24 24" aria-hidden="true" data-arrow></svg></a>
       </div>
-      <div class="mins" id="mins"></div>
-      <ul class="mins-more" id="mins-more"></ul>
+      <div class="congs" id="congs"></div>
     </div>
   </section>
 
@@ -348,12 +413,12 @@ button,input,textarea{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section class="sec" id="crencas">
+  <section class="sec" id="doutrina">
     <div class="wrap beliefs-wrap">
       <div class="side reveal">
-        <p class="label">Em que cremos</p>
-        <h2 class="h2">O essencial da nossa fé</h2>
-        <p class="intro">Seis verdades da Bíblia que orientam a nossa vida e o nosso ensino.</p>
+        <p class="label">Doutrina</p>
+        <h2 class="h2">A nossa doutrina</h2>
+        <p class="intro" id="doctrine-intro"></p>
       </div>
       <div class="beliefs" id="beliefs"></div>
     </div>
@@ -364,16 +429,16 @@ button,input,textarea{font:inherit;color:inherit}
       <div class="head reveal">
         <div>
           <p class="label">Agenda</p>
-          <h2 class="h2">Próximos encontros</h2>
+          <h2 class="h2">Próximas actividades</h2>
         </div>
       </div>
       <div class="events" id="events"></div>
       <div class="sermons reveal">
         <div>
-          <h3>Não pôde vir ao culto?</h3>
-          <p>As mensagens e transmissões em direto ficam na página da igreja no Facebook.</p>
+          <h3>Assista aos cultos em direto</h3>
+          <p>As transmissões e as mensagens ficam no nosso canal do YouTube.</p>
         </div>
-        <a class="btn btn--light" data-href="facebook" target="_blank" rel="noopener">Ver pregações <svg viewBox="0 0 24 24" aria-hidden="true" data-arrow></svg></a>
+        <a class="btn btn--light" id="live-link" target="_blank" rel="noopener">Ver no YouTube <svg viewBox="0 0 24 24" aria-hidden="true" data-arrow></svg></a>
       </div>
     </div>
   </section>
@@ -397,7 +462,6 @@ button,input,textarea{font:inherit;color:inherit}
         <div class="field"><label for="pr-text">Pedido</label><textarea id="pr-text" aria-describedby="pr-err"></textarea><p class="err" id="pr-err" hidden></p></div>
         <label class="check"><input type="checkbox" id="pr-private"> Prefiro que o pedido fique apenas com o pastor</label>
         <button class="btn btn--navy" type="submit">Preparar pedido</button>
-        <p class="status" id="pr-status" role="status"></p>
         <div class="result" id="pr-result" hidden>
           <pre id="pr-msg"></pre>
           <div class="acts" id="pr-actions"></div>
@@ -407,11 +471,13 @@ button,input,textarea{font:inherit;color:inherit}
   </section>
 </main>
 
-<footer class="foot" id="contacto">
+<section class="cv" id="cong-view" hidden aria-live="polite"></section>
+
+<footer class="foot on-navy" id="contacto">
   <div class="wrap">
     <div class="foot__top">
       <h2>Será bem-vindo. Esperamos por si.</h2>
-      <a class="btn btn--light" href="#visita">Ver horários</a>
+      <a class="btn btn--light" href="#cultos">Ver horários</a>
     </div>
     <div class="foot__cols">
       <div>
@@ -421,52 +487,70 @@ button,input,textarea{font:inherit;color:inherit}
         </a>
       </div>
       <div><h3>Visite-nos</h3><p id="f-visit"></p></div>
-      <div><h3>Fale connosco</h3><ul id="f-contact"></ul></div>
+      <div><h3>Contactos</h3><ul id="f-contact"></ul></div>
       <div><h3>Navegar</h3><ul>
-        <li><a href="#sobre">Quem somos</a></li>
-        <li><a href="#ministerios">Ministérios</a></li>
-        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#encontros">Encontros</a></li>
+        <li><a href="#congregacoes">Congregações</a></li>
         <li><a href="#oracao">Pedido de oração</a></li>
       </ul></div>
     </div>
+    <div class="social">
+      <h3>Redes sociais</h3>
+      <div class="social__rows" id="social"></div>
+    </div>
     <div class="legal"><span id="copyright"></span><span data-bind="city"></span></div>
-    <p class="credits">Fotografias ilustrativas de outras igrejas, via Wikimedia Commons, recortadas: Ainomugisha Brendah e ASally Ruth (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt" rel="noopener">CC BY-SA 4.0</a>), ashbrookeMEDIA e Ken Horn (<a href="https://creativecommons.org/licenses/by/2.0/deed.pt" rel="noopener">CC BY 2.0</a>), Namwanje Sauyah (CC0).</p>
+    <p class="credits">Fotografias ilustrativas de outras igrejas, via Wikimedia Commons, recortadas: Ainomugisha Brendah e ASally Ruth (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt" rel="noopener">CC BY-SA 4.0</a>), Ken Horn (<a href="https://creativecommons.org/licenses/by/2.0/deed.pt" rel="noopener">CC BY 2.0</a>), Namwanje Sauyah (CC0).</p>
   </div>
 </footer>
 
 <nav class="actionbar" id="actionbar" aria-label="Ações rápidas">
-  <a class="btn btn--light" href="#visita">Planear visita</a>
-  <a class="btn btn--ghost" href="#oracao">Pedir oração</a>
+  <a class="btn btn--light" href="#cultos">Horários</a>
+  <a class="btn btn--ghost" id="ab-call">Ligar</a>
 </nav>
 
 <script>
 /* ============================================================
    CONTEÚDO DO SITE: edite apenas este bloco.
-   Dados marcados [EDITAR] ainda não são dados reais da igreja.
    Campos vazios não aparecem no site.
    ============================================================ */
 const CONFIG = {
-  name: "Ministério Internacional Shalom",
-  tagline: "Igreja cristã",                   // [EDITAR] o que é, em duas ou três palavras
-  city: "Luanda, Angola",                     // [EDITAR] bairro ou município, cidade
-  address: "",                                // [EDITAR] rua e bairro, sem número de porta
-  mapsQuery: "",                              // [EDITAR] rua e bairro para a pesquisa no mapa
+  name: "Ministério Apostólico Internacional Shalom",
+  short: "MAIS",
+  tagline: "Igreja cristã",
+  city: "Luanda, Angola",
+  address: "",                                // [EDITAR] rua e bairro da sede
+  maps: "",                                   // [EDITAR] ligação do Google Maps da sede (opcional)
+  phone: "+244 923 468 833",
+  whatsapp: "",                               // [EDITAR] se o número tiver WhatsApp: "244923468833"
+  email: "ministeriomais2025@outlook.com",
   facebook: "https://web.facebook.com/profile.php?id=100072271241737",
-  whatsapp: "",                               // [EDITAR] ex.: "244923000000"
-  phone: "",                                  // [EDITAR] ex.: "+244 923 000 000"
-  email: "",                                  // [EDITAR]
+  youtube: "",                                // [EDITAR] ligação do canal do YouTube (ex.: https://www.youtube.com/@...)
+  instagram: "",
+  tiktok: "",
   giving: [                                   // [EDITAR] dados reais da tesouraria
     { k: "IBAN", v: "" },
     { k: "Multicaixa Express", v: "" },
     { k: "Titular", v: "" }
   ],
-  // dia: 0 = domingo, 1 = segunda, ... 6 = sábado. [EDITAR] horários de exemplo
+  // Sobre nós: [EDITAR] substituir pelo texto do Regulamento (como surgiu o MAIS)
+  about: {
+    title: "Uma igreja onde ninguém caminha sozinho.",
+    body: [
+      "Somos uma comunidade cristã que se reúne para adorar a Deus, estudar a Bíblia e servir o próximo. Há famílias, jovens e crianças, e há sempre lugar para mais um.",
+      "Acreditamos que a igreja é mais do que um edifício: é um lugar onde as pessoas são conhecidas pelo nome."
+    ]
+  },
+  // dia: 0 = domingo, 1 = segunda, ... 6 = sábado
   services: [
-    { day: 0, time: "08:00", name: "Escola Dominical", note: "Classes por idade" },
-    { day: 0, time: "10:00", name: "Culto de Celebração", note: "Louvor e Palavra", main: true },
-    { day: 3, time: "18:30", name: "Estudo Bíblico", note: "Ensino e perguntas" },
-    { day: 5, time: "18:30", name: "Culto de Oração", note: "Intercessão pela igreja e pela nação" },
-    { day: 6, time: "16:00", name: "Encontro de Jovens", note: "Para jovens" }
+    { day: 0, time: "08:00", name: "Culto de domingo" },
+    { day: 3, time: "17:00", name: "Culto de quarta-feira" }
+  ],
+  meetings: [
+    { day: 5, time: "14:00", name: "Saras" },
+    { day: 6, time: "08:00", name: "Rebecas" },
+    { day: 6, time: "10:00", name: "Coro Central" },
+    { day: 6, time: "14:00", name: "Gerações de Jacó e Raquel" }
   ],
   values: [
     { t: "Palavra", d: "Ensino fiel das Escrituras." },
@@ -474,6 +558,14 @@ const CONFIG = {
     { t: "Comunhão", d: "Cuidamos uns dos outros." },
     { t: "Missão", d: "Levar o Evangelho a Angola e ao mundo." }
   ],
+  steps: [
+    { t: "Chegada", d: "Alguém recebe-o à porta e ajuda a encontrar lugar." },
+    { t: "Louvor", d: "Começamos com cânticos, oração e leitura da Bíblia." },
+    { t: "Palavra", d: "Uma mensagem bíblica para a vida de todos os dias." },
+    { t: "Comunhão", d: "No fim, fique para conhecer o pastor e outras famílias." }
+  ],
+  // Doutrina: [EDITAR] substituir pelos artigos do Regulamento
+  doctrineIntro: "Os pontos essenciais da fé que orientam a nossa vida e o nosso ensino.",
   beliefs: [
     { t: "A Bíblia", d: "A Bíblia é a Palavra de Deus, inspirada e suficiente para a fé e a vida.", r: "2 Timóteo 3:16-17" },
     { t: "Um só Deus", d: "Cremos num só Deus, eternamente existente em três pessoas: Pai, Filho e Espírito Santo.", r: "Mateus 28:19" },
@@ -482,25 +574,32 @@ const CONFIG = {
     { t: "O Espírito Santo", d: "O Espírito Santo habita no crente, conduz à verdade e capacita para servir.", r: "João 16:13" },
     { t: "A Igreja e a esperança", d: "A Igreja é o corpo de Cristo, e aguardamos com esperança a Sua volta.", r: "Atos 1:11" }
   ],
-  steps: [
-    { t: "Chegada", d: "Alguém recebe-o à porta e ajuda a encontrar lugar." },
-    { t: "Louvor", d: "Começamos com cânticos, oração e leitura da Bíblia." },
-    { t: "Palavra", d: "Uma mensagem bíblica. As crianças seguem para a sua classe." },
-    { t: "Comunhão", d: "No fim, fique para conhecer o pastor e outras famílias." }
+  // formato AAAA-MM-DD. "p" é opcional (hora, local).
+  events: [
+    { date: "2026-12-20", t: "Acção de Graças", p: "" },
+    { date: "2026-12-27", t: "Celebração do último domingo do ano", p: "" },
+    { date: "2026-12-31", t: "Culto de vigília", p: "" }
   ],
-  // img: fotografia em site/img (opcional). Ministérios sem imagem aparecem em lista.
-  ministries: [
-    { n: "Louvor", d: "Músicos e cantores que conduzem a igreja na adoração.", img: "img/louvor.webp", alt: "Coro a cantar com alegria" },
-    { n: "Crianças", d: "Ensino bíblico para os mais pequenos, durante o culto.", img: "img/criancas.webp", alt: "Crianças a cantar num coro" },
-    { n: "Jovens", d: "Uma geração a crescer na fé, na amizade e no propósito.", img: "img/jovens.webp", alt: "Jovens a tocar tambores e a dançar ao ar livre" },
-    { n: "Mulheres", d: "Partilha, oração e discipulado entre irmãs.", img: "img/mulheres.webp", alt: "Mulheres de um coro, lado a lado, a cantar" },
-    { n: "Homens", d: "Formação de maridos, pais e líderes cristãos." },
-    { n: "Ação Social", d: "Apoio a famílias em necessidade no nosso bairro." }
-  ],
-  events: [                                   // [EDITAR] formato AAAA-MM-DD, datas de exemplo
-    { date: "2026-12-24", t: "Celebração de Natal", p: "Templo principal · 18:00" },
-    { date: "2026-12-31", t: "Vigília de fim de ano", p: "Templo principal · 22:00" },
-    { date: "2027-01-17", t: "Dia da Família", p: "Culto e almoço partilhado" }
+  /* CONGREGAÇÕES
+     Para acrescentar uma congregação, copie um bloco { ... } e preencha.
+     slug: nome curto sem espaços nem acentos (aparece no endereço, ex.: #c/viana)
+     Fotografias: coloque os ficheiros em site/img/congregacoes/<slug>/ e escreva o caminho,
+     ex.: "img/congregacoes/viana/lider.webp"
+     maps: ligação copiada do Google Maps ("Partilhar" > "Copiar link"), ou deixe vazio
+     e escreva a morada em "address" para pesquisar no Google Maps. */
+  congregations: [
+    {
+      slug: "sede",
+      name: "Sede",
+      area: "Luanda",
+      address: "",
+      maps: "",
+      leader: { name: "", role: "Líder", photo: "" },
+      cover: "",
+      photos: [],
+      program: "main",                         // "main" usa os cultos e encontros da sede
+      social: { facebook: "https://web.facebook.com/profile.php?id=100072271241737", youtube: "", instagram: "", tiktok: "", whatsapp: "" }
+    }
   ],
   verses: [
     ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"],
@@ -518,56 +617,119 @@ const CONFIG = {
 
 const ARROW = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true">${ARROW}</svg>`;
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const CHURCH = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M6 29V14a10 10 0 0 1 20 0v15z"/><path d="M16 8.5v14M11.5 13.5h9"/><path d="M3 29h26"/></svg>';
+const PERSON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const DAYS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
-const SHORT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const MON = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const osm = (q) => "https://www.openstreetmap.org/search?query=" + encodeURIComponent(q);
 const ext = 'target="_blank" rel="noopener"';
+const gmaps = (o) => o.maps || (o.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(o.address) : "");
+const tel = (p) => "tel:" + p.replace(/[^\d+]/g, "");
+const order = (s) => s.day * 1e4 + parseInt(s.time.replace(":", ""), 10);
+const sortWeek = (a) => [...a].sort((x, y) => order(x) - order(y));
+const today = new Date().getDay();
+const SOCIAL = [["facebook", "Facebook"], ["youtube", "YouTube"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["whatsapp", "WhatsApp"]];
+const socialLinks = (s) => SOCIAL.filter(([k]) => s[k]).map(([k, n]) => `<a class="chip" href="${esc(k === "whatsapp" && !/^https?:/.test(s[k]) ? "https://wa.me/" + s[k] : s[k])}" ${ext}>${n}</a>`).join("");
+const liveURL = CONFIG.youtube || "https://www.youtube.com/results?search_query=" + encodeURIComponent(CONFIG.name);
 
 document.title = `${CONFIG.name}: ${CONFIG.tagline.toLowerCase()} em ${CONFIG.city.split(",")[0]}`;
 document.querySelectorAll("[data-bind]").forEach((el) => (el.textContent = CONFIG[el.dataset.bind]));
-document.querySelectorAll('[data-href="facebook"]').forEach((el) => (el.href = CONFIG.facebook));
 document.querySelectorAll("[data-arrow]").forEach((el) => (el.innerHTML = ARROW));
 $("#hero-label").textContent = `${CONFIG.tagline} em ${CONFIG.city}`;
-$("#copyright").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
+$("#copyright").textContent = `© ${new Date().getFullYear()} ${CONFIG.name} (${CONFIG.short})`;
+$("#live-link").href = liveURL;
+if (CONFIG.phone) $("#ab-call").href = tel(CONFIG.phone); else $("#ab-call").remove();
 
-// Cabeçalho: transparente sobre a fotografia, sólido depois
-const nav = $("#nav"), menuBtn = $("#menu-btn");
-const onScroll = () => nav.classList.toggle("solid", scrollY > 40 || nav.classList.contains("open"));
+// Cabeçalho
+const nav = $("#nav"), menuBtn = $("#menu-btn"), mainEl = $("#main"), view = $("#cong-view");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 40 || nav.classList.contains("open") || !view.hidden);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 const setMenu = (open) => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu"); document.body.style.overflow = open ? "hidden" : ""; onScroll(); };
 menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 $("#mainnav").addEventListener("click", (e) => { if (e.target.tagName === "A") setMenu(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-// Horários
-const order = (s) => ((s.day + 6) % 7) * 1e4 + parseInt(s.time.replace(":", ""), 10);
-const services = [...CONFIG.services].sort((a, b) => order(a) - order(b));
-const today = new Date().getDay();
+// Sobre nós
+$("#about-title").textContent = CONFIG.about.title;
+$("#about-body").innerHTML = CONFIG.about.body.map((p) => `<p>${esc(p)}</p>`).join("");
+$("#about-body").style.cssText = "color:var(--muted);font-size:18px;display:grid;gap:16px";
+$("#values").innerHTML = CONFIG.values.map((v) => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join("");
+
+// Cultos
+const services = sortWeek(CONFIG.services), meetings = sortWeek(CONFIG.meetings);
+$("#steps").innerHTML = CONFIG.steps.map((s, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("");
 $("#times").innerHTML = services.map((s) => `<li class="${s.day === today ? "today" : ""}"><span class="d">${DAYS[s.day]}</span><span class="t">${esc(s.time)}</span><span class="nm">${esc(s.name)}</span></li>`).join("");
+const mapURL = gmaps(CONFIG);
 const placeHTML = CONFIG.address
-  ? `${esc(CONFIG.address)}<br><a class="link" href="${osm(CONFIG.mapsQuery || CONFIG.address)}" ${ext}>Ver como chegar ${arrow}</a>`
-  : `${esc(CONFIG.city)}. Para saber como chegar, <a href="#contacto">fale connosco</a>.`;
+  ? `${esc(CONFIG.address)}${mapURL ? `<br><a href="${esc(mapURL)}" ${ext}>Abrir no Google Maps</a>` : ""}`
+  : `${esc(CONFIG.city)}.${CONFIG.phone ? ` Para saber como chegar, ligue <a href="${tel(CONFIG.phone)}">${esc(CONFIG.phone)}</a>.` : ""}`;
 $("#where").innerHTML = placeHTML;
 
-// Barra rápida por baixo da fotografia
-const main = CONFIG.services.find((s) => s.main) || services.find((s) => s.day === 0) || services[0];
-const week = services.filter((s) => s.day !== 0).slice(0, 2);
+// Barra rápida
+const s1 = services.find((s) => s.day === 0) || services[0], s2 = services.find((s) => s !== s1);
 $("#quick").innerHTML = `
-  <div><h3>Culto principal</h3><div class="big">${DAYS[main.day]}, ${esc(main.time)}</div><p>${esc(main.name)}</p></div>
-  <div><h3>Durante a semana</h3><div class="big">${week.map((s) => `${SHORT[s.day]} ${esc(s.time)}`).join(" · ")}</div><p>${week.map((s) => esc(s.name)).join(" e ")}</p></div>
-  <div><h3>Onde estamos</h3><div class="big">${esc(CONFIG.city.split(",")[0])}</div>${CONFIG.address ? `<a class="link" href="${osm(CONFIG.mapsQuery || CONFIG.address)}" ${ext}>Ver como chegar ${arrow}</a>` : `<a class="link" href="#contacto">Pedir a morada ${arrow}</a>`}</div>`;
+  <div><h3>Culto de domingo</h3><div class="big">${s1 ? `${DAYS[s1.day]}, ${esc(s1.time)}` : ""}</div><p>${s1 ? esc(s1.name) : ""}</p></div>
+  <div><h3>Culto durante a semana</h3><div class="big">${s2 ? `${DAYS[s2.day]}, ${esc(s2.time)}` : ""}</div><p>${s2 ? esc(s2.name) : ""}</p></div>
+  <div><h3>Fale connosco</h3><div class="big">${CONFIG.phone ? `<a href="${tel(CONFIG.phone)}">${esc(CONFIG.phone)}</a>` : esc(CONFIG.city.split(",")[0])}</div><p>${CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ""}</p></div>`;
 
-// Conteúdo
-$("#values").innerHTML = CONFIG.values.map((v) => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join("");
-$("#steps").innerHTML = CONFIG.steps.map((s, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("");
-$("#beliefs").innerHTML = CONFIG.beliefs.map((b, i) => `<article class="reveal"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><span class="ref">${esc(b.r)}</span></article>`).join("");
-const withImg = CONFIG.ministries.filter((m) => m.img), noImg = CONFIG.ministries.filter((m) => !m.img);
-$("#mins").innerHTML = withImg.map((m) => `<article class="min reveal"><figure><img src="${esc(m.img)}" width="800" height="1000" alt="${esc(m.alt || "")}" loading="lazy"></figure><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></article>`).join("");
-$("#mins-more").innerHTML = noImg.map((m) => `<li class="reveal"><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></li>`).join("");
-if (!noImg.length) $("#mins-more").hidden = true;
+// Encontros
+$("#meetings").innerHTML = meetings.map((m) => `<li class="meeting${m.day === today ? " today" : ""}"><div class="when"><span class="day">${DAYS[m.day]}</span><span class="hr">${esc(m.time)}</span></div><h3>${esc(m.name)}</h3></li>`).join("");
+
+// Congregações
+$("#congs").innerHTML = CONFIG.congregations.map((c) => `<a class="cong reveal" href="#c/${esc(c.slug)}">
+  <div class="cong__img">${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : CHURCH}</div>
+  <div class="cong__body"><h3>${esc(c.name)}</h3><p>${esc(c.area || "")}</p>${c.leader && c.leader.name ? `<p>${esc(c.leader.role || "Líder")}: ${esc(c.leader.name)}</p>` : ""}<span class="link">Ver congregação ${arrow}</span></div></a>`).join("");
+
+function renderCong(c) {
+  const prog = c.program === "main" ? [...services, ...meetings] : sortWeek(c.program || []);
+  const sortedProg = sortWeek(prog);
+  const m = gmaps(c), soc = socialLinks(c.social || {});
+  const L = c.leader || {};
+  view.innerHTML = `
+  <div class="cv__head"><div class="wrap">
+    <a class="cv__back" href="#congregacoes">${arrow} Todas as congregações</a>
+    <p class="label">Congregação do ${esc(CONFIG.short)}</p>
+    <h1>${esc(c.name)}</h1>
+    ${c.address || c.area ? `<p class="where">${esc(c.address || c.area)}</p>` : ""}
+    <div class="cv__acts on-navy">
+      ${m ? `<a class="btn btn--light" href="${esc(m)}" ${ext}>Abrir no Google Maps ${arrow}</a>` : ""}
+      ${soc ? `<div class="chips">${soc}</div>` : ""}
+    </div>
+  </div></div>
+  <div class="sec"><div class="wrap cv__grid">
+    <div class="leader">
+      <div class="leader__img">${L.photo ? `<img src="${esc(L.photo)}" alt="${esc(L.name || "Líder da congregação")}">` : PERSON}</div>
+      <div class="leader__body"><span class="k">${esc(L.role || "Líder")} da congregação</span><h3>${esc(L.name || "Nome a indicar")}</h3></div>
+    </div>
+    <div class="prog">
+      <h2>Programa</h2>
+      <ul>${sortedProg.length ? sortedProg.map((s) => `<li class="${s.day === today ? "today" : ""}"><span class="d">${DAYS[s.day]}</span><span class="t">${esc(s.time)}</span><span class="nm">${esc(s.name)}</span></li>`).join("") : `<li><span class="empty">Programa a publicar em breve.</span></li>`}</ul>
+      ${!m ? `<p class="note">Localização a publicar em breve.${CONFIG.phone ? ` Para saber como chegar, ligue <a href="${tel(CONFIG.phone)}">${esc(CONFIG.phone)}</a>.` : ""}</p>` : ""}
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(56px,7vw,96px)">
+    <h2 class="h2" style="font-size:clamp(30px,3vw,40px)">O templo</h2>
+    ${c.photos && c.photos.length ? `<div class="gallery">${c.photos.map((p) => `<figure><img src="${esc(p)}" alt="Templo da congregação ${esc(c.name)}" loading="lazy"></figure>`).join("")}</div>` : `<p class="note">Fotografias do templo em breve.</p>`}
+  </div></div>`;
+}
+
+function route() {
+  const m = location.hash.match(/^#c\/([\w-]+)/);
+  const c = m && CONFIG.congregations.find((x) => x.slug === m[1]);
+  if (c) {
+    renderCong(c); mainEl.hidden = true; view.hidden = false;
+    document.title = `${c.name}: congregação do ${CONFIG.short}`;
+    scrollTo({ top: 0, behavior: "instant" });
+  } else if (!view.hidden) {
+    view.hidden = true; mainEl.hidden = false;
+    document.title = `${CONFIG.name}: ${CONFIG.tagline.toLowerCase()} em ${CONFIG.city.split(",")[0]}`;
+    let t = null; try { t = location.hash && document.querySelector(location.hash); } catch {}
+    if (t) t.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+  }
+  onScroll();
+}
+addEventListener("hashchange", route);
 
 // Versículo do dia
 const doy = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
@@ -575,14 +737,18 @@ const [vt, vr] = CONFIG.verses[doy % CONFIG.verses.length];
 $("#verse-text").textContent = `“${vt}”`;
 $("#verse-ref").textContent = vr;
 
+// Doutrina
+$("#doctrine-intro").textContent = CONFIG.doctrineIntro;
+$("#beliefs").innerHTML = CONFIG.beliefs.map((b, i) => `<article class="reveal"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p>${b.r ? `<span class="ref">${esc(b.r)}</span>` : ""}</article>`).join("");
+
 // Agenda
 const todayISO = new Date().toISOString().slice(0, 10);
-const upcoming = CONFIG.events.filter((e) => e.date >= todayISO).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+const upcoming = CONFIG.events.filter((e) => e.date >= todayISO).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
 $("#events").innerHTML = upcoming.length
-  ? upcoming.map((e) => { const d = new Date(e.date + "T00:00:00"); return `<article class="event reveal"><div class="date"><b>${d.getDate()}</b><span>${MON[d.getMonth()]} ${d.getFullYear()}</span></div><div><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p></div></article>`; }).join("")
-  : `<article class="event event--empty"><h3>Sem eventos agendados</h3><p>Veja as novidades na <a href="${CONFIG.facebook}" ${ext}>página do Facebook</a>.</p></article>`;
+  ? upcoming.map((e) => { const d = new Date(e.date + "T00:00:00"); return `<article class="event reveal"><div class="date"><b>${d.getDate()}</b><span>${MON[d.getMonth()]} ${d.getFullYear()}</span></div><div><h3>${esc(e.t)}</h3><p>${esc(e.p || DAYS[d.getDay()])}</p></div></article>`; }).join("")
+  : `<article class="event event--empty"><h3>Sem actividades agendadas</h3><p>Veja as novidades na <a href="${CONFIG.facebook}" ${ext}>página do Facebook</a>.</p></article>`;
 
-// Copiar
+// Ofertas
 async function copyText(text, btn) {
   const old = btn.textContent;
   try { await navigator.clipboard.writeText(text); btn.textContent = "Copiado"; }
@@ -597,41 +763,46 @@ if (gives.length) {
 }
 
 // Pedido de oração
-const prText = $("#pr-text"), prErr = $("#pr-err"), prStatus = $("#pr-status");
+const prText = $("#pr-text"), prErr = $("#pr-err");
 $("#prayer-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#pr-name").value.trim(), text = prText.value.trim();
-  if (!text) {
-    prText.setAttribute("aria-invalid", "true"); prErr.textContent = "Escreva o pedido de oração."; prErr.hidden = false;
-    prText.focus(); return;
-  }
-  prText.removeAttribute("aria-invalid"); prErr.hidden = true; prStatus.textContent = "";
-  const msg = `Pedido de oração${name ? " de " + name : ""}${$("#pr-private").checked ? " (apenas para o pastor)" : ""}:\n\n${text}`;
+  if (!text) { prText.setAttribute("aria-invalid", "true"); prErr.textContent = "Escreva o pedido de oração."; prErr.hidden = false; prText.focus(); return; }
+  prText.removeAttribute("aria-invalid"); prErr.hidden = true;
+  const priv = $("#pr-private").checked;
+  const msg = `Pedido de oração${name ? " de " + name : ""}${priv ? " (apenas para o pastor)" : ""}:\n\n${text}`;
   $("#pr-msg").textContent = msg;
   const acts = [];
+  if (CONFIG.email) acts.push(`<a class="btn btn--navy" href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent("Pedido de oração" + (priv ? " (apenas para o pastor)" : ""))}&body=${encodeURIComponent(msg)}">Enviar por e-mail</a>`);
   if (CONFIG.whatsapp) acts.push(`<a class="btn btn--navy" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}" ${ext}>Enviar pelo WhatsApp</a>`);
   acts.push(`<button class="copy" type="button" id="pr-copy">Copiar texto</button>`);
-  acts.push(`<a class="btn btn--line" href="${CONFIG.facebook}" ${ext}>Enviar pelo Facebook</a>`);
   $("#pr-actions").innerHTML = acts.join("");
   $("#pr-copy").addEventListener("click", (ev) => copyText(msg, ev.currentTarget));
   $("#pr-result").hidden = false;
 });
 
-// Rodapé: só o que existe
-$("#f-visit").innerHTML = placeHTML.replace(' class="link"', "");
+// Rodapé
+$("#f-visit").innerHTML = placeHTML;
 const contactItems = [];
-if (CONFIG.phone) contactItems.push(`<li><a href="tel:${CONFIG.phone.replace(/\s/g, "")}">${esc(CONFIG.phone)}</a></li>`);
+if (CONFIG.phone) contactItems.push(`<li><a href="${tel(CONFIG.phone)}">${esc(CONFIG.phone)}</a></li>`);
 if (CONFIG.whatsapp) contactItems.push(`<li><a href="https://wa.me/${CONFIG.whatsapp}" ${ext}>WhatsApp</a></li>`);
 if (CONFIG.email) contactItems.push(`<li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>`);
-contactItems.push(`<li><a href="${CONFIG.facebook}" ${ext}>Facebook</a></li>`);
 contactItems.push(`<li><a href="#oracao">Pedido de oração</a></li>`);
 $("#f-contact").innerHTML = contactItems.join("");
 
-// Barra de ação no telemóvel
+// Redes sociais: igreja e cada congregação
+const mainSocial = { facebook: CONFIG.facebook, youtube: CONFIG.youtube || liveURL, instagram: CONFIG.instagram, tiktok: CONFIG.tiktok, whatsapp: CONFIG.whatsapp };
+const rows = [[CONFIG.short, socialLinks(mainSocial)]];
+CONFIG.congregations.forEach((c) => { const s = socialLinks(c.social || {}); if (s && c.slug !== "sede") rows.push([c.name, s]); });
+$("#social").innerHTML = rows.map(([n, l]) => `<div class="social__row"><b>${esc(n)}</b><div class="chips">${l}</div></div>`).join("");
+
+// Barra de ação e animação de entrada
 const bar = $("#actionbar"), heroCta = $("#hero-cta");
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(([en]) => bar.classList.toggle("show", !en.isIntersecting && en.boundingClientRect.top < 0)).observe(heroCta);
   const ro = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => ro.observe(el));
 } else document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+
+route();
 </script>

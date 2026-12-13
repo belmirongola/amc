@@ -1,6 +1,6 @@
 // Gera dist/index.html (documento completo para GitHub Pages) a partir de site/page.html.
 // site/page.html é um fragmento: tudo antes de <!--/head--> vai para <head>, o resto para <body>.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync } from 'node:fs';
 
 const src = readFileSync('site/page.html', 'utf8');
 const [head, body] = src.split('<!--/head-->');
@@ -23,4 +23,5 @@ ${body.trim()}
 `;
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/index.html', html);
+if (existsSync('site/img')) cpSync('site/img', 'dist/img', { recursive: true });
 console.log('dist/index.html gerado');

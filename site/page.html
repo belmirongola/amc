@@ -101,7 +101,7 @@ a{color:inherit}
 .hero .btn--primary{background:var(--on-brand);color:var(--brand)}
 @media (hover:hover) and (pointer:fine){.hero .btn--primary:hover{background:#e9eef0}}
 .hero__art{margin:0;aspect-ratio:5/6;width:100%;max-width:588px;justify-self:end}
-.hero__art svg{width:100%;height:100%;display:block}
+.hero__art img{width:100%;height:100%;display:block;object-fit:cover}
 
 /* Horários e local */
 .moment{font:400 clamp(48px,7vw,104px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 48px}
@@ -119,8 +119,8 @@ a{color:inherit}
 .steps p{color:var(--muted)}
 
 /* Quem somos */
-.art{aspect-ratio:4/3;overflow:hidden;background:#1b2d3f}
-.art svg{width:100%;height:100%;display:block}
+.art{aspect-ratio:4/3;overflow:hidden;background:var(--g-alt)}
+.art img{width:100%;height:100%;display:block;object-fit:cover}
 .values > li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:12px 0}
 .values b{font-weight:500}
 .values span{color:var(--muted)}
@@ -182,6 +182,8 @@ input:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:0;borde
 .directory ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .directory a{display:inline-block;padding-block:4px;text-decoration:none}
 .directory a:hover{text-decoration:underline;text-underline-offset:4px}
+.credits{margin-top:12px;font-size:14px;line-height:20px;color:var(--muted)}
+.credits a{color:inherit;text-decoration:underline}
 .legal{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--muted)}
 
 /* Barra de ação no telemóvel */
@@ -257,21 +259,7 @@ input:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:0;borde
       <p class="lead">Adoramos a Deus, estudamos a Bíblia e servimos a comunidade.</p>
       <a class="btn btn--primary" id="hero-cta" href="#horarios">Planear visita</a>
     </div>
-    <figure class="hero__art">
-      <svg viewBox="0 0 588 706" role="img" aria-label="Janela de vitral em arco, em tons de âmbar">
-        <defs><clipPath id="arch"><path d="M134 650V240a160 160 0 0 1 320 0v410z"/></clipPath></defs>
-        <g clip-path="url(#arch)">
-          <rect x="120" y="60" width="348" height="250" fill="#d9a441"/>
-          <rect x="120" y="310" width="174" height="170" fill="#f0d08c"/>
-          <rect x="294" y="310" width="174" height="170" fill="#d9a441"/>
-          <rect x="120" y="480" width="174" height="180" fill="#d9a441"/>
-          <rect x="294" y="480" width="174" height="180" fill="#f0d08c"/>
-        </g>
-        <g stroke="#1b5e7a" stroke-linecap="square"><path d="M294 70v580" stroke-width="12"/><path d="M130 310h328" stroke-width="12"/><path d="M130 480h328" stroke-width="8"/></g>
-        <path d="M134 650V240a160 160 0 0 1 320 0v410z" fill="none" stroke="#1b5e7a" stroke-width="14"/>
-        <rect x="114" y="650" width="360" height="18" fill="#144a61"/>
-      </svg>
-    </figure>
+    <figure class="hero__art"><img src="img/hero-coro.webp" width="1000" height="1200" alt="Coro de uma igreja a cantar em conjunto, com mulheres em trajes coloridos" fetchpriority="high"></figure>
   </div></section>
 
   <section class="block" id="horarios" data-place="visit"><div class="wrap">
@@ -302,17 +290,7 @@ input:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:0;borde
         <cite id="verse-ref"></cite>
       </div>
     </div>
-    <div class="art" role="img" aria-label="Igreja ao entardecer, em desenho">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="300" fill="#1b2d3f"/>
-        <circle cx="200" cy="168" r="52" fill="#d9a441"/>
-        <path d="M0 220 C80 195 140 205 200 215 S330 200 400 192 V300H0Z" fill="#24384a"/>
-        <path d="M0 255 C90 240 170 250 240 255 S350 247 400 243 V300H0Z" fill="#14222f"/>
-        <path d="M168 232V166l32-28 32 28v66z" fill="#14222f"/>
-        <path d="M200 138v-30M192 118h16" stroke="#14222f" stroke-width="5"/>
-        <path d="M193 232v-22a7 7 0 0 1 14 0v22z" fill="#ecc985"/>
-      </svg>
-    </div>
+    <div class="art"><img src="img/biblia.webp" width="1280" height="960" alt="Bíblia aberta sobre uma mesa" loading="lazy"></div>
   </div></section>
 
   <section class="block alt" id="crencas"><div class="wrap">
@@ -379,6 +357,7 @@ input:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:0;borde
       <div><h4>Seguir</h4><ul><li><a data-href="facebook" target="_blank" rel="noopener">Facebook</a></li><li><a href="#mensagens">Pregações</a></li></ul></div>
     </div>
     <div class="legal"><span id="copyright"></span><span data-bind="city"></span></div>
+    <p class="credits">Fotografias via Wikimedia Commons: Namwanje Sauyah (CC0) e <a href="https://commons.wikimedia.org/wiki/File:Open_bible_isaiah.jpg" rel="noopener">Ken Horn</a> (CC BY 2.0).</p>
   </div>
 </div></footer>
 

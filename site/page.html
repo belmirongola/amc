@@ -1,490 +1,401 @@
-<title>Nossa Igreja</title>
+<title>Nossa Igreja: igreja cristã em Luanda</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nossa Igreja: igreja cristã em Luanda">
+<meta property="og:description" content="Horários de culto, ministérios, agenda e pedidos de oração da nossa igreja em Luanda.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500&display=swap">
 <style>
-/* Direção
-   Produto: site público de uma igreja local, lido sobretudo em telemóvel.
-   Carácter: sóbrio e caloroso, como um hinário impresso. Serifa nos títulos, cinzas neutros, um só azul.
-   Mundo: pedra, papel, luz de vitral ao fim da tarde.
-   Momentos: o próximo culto, a primeira visita, o pedido de oração.
-   Assinatura: a janela de vitral do topo, desenhada em formas planas, sem brilhos. */
+/* Direção (unslop) e plano da página (taste, tipo "local")
+   Produto: site de uma igreja local em Luanda, lido sobretudo em telemóvel.
+   Carácter: sóbrio, caloroso, impresso. Serifa nos títulos, papel quente, um só azul.
+   Mundo: pedra, papel de hinário, luz de vitral ao fim da tarde.
+   Momentos: a janela de vitral no topo; o nome da cidade em tipo grande na secção de horários.
+   Assinatura: filetes finos entre linhas, como numa folha de serviço impressa.
+   Regras do taste aplicadas: um só tipo de página, uma secção por ecrã, margens iguais, cantos retos,
+   sem legendas em imagens, sem acordeões, só tema claro, cor só no azul da marca e na janela. */
 :root{
-  --bg:#fafafa; --surface:#f4f4f5; --raised:#ffffff; --ink:#171717; --muted:#5c5c63;
-  --line:#17171714; --line-strong:#17171740;
-  --accent:#1b5e7a; --accent-hover:#144a61; --accent-ink:#ffffff; --accent-soft:#e8f0f3;
-  --scene:#0f1b27; --scene-ink:#ffffff; --scene-muted:#c9d3db;
-  --foot-bg:#171717; --foot-ink:#ededed; --foot-muted:#a1a1a8; --foot-line:#ededed1f;
-  --shadow:0 1px 2px #0000000d,0 8px 24px #0000000f;
+  --g-main:#faf8f4; --g-alt:#f1eee6; --ink:#1d1b18; --muted:#5d5850; --line:#1d1b181f; --line-strong:#1d1b1859;
+  --brand:#1b5e7a; --brand-deep:#144a61; --on-brand:#ffffff;
   --display:'Newsreader',Georgia,'Times New Roman',serif;
   --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --r-s:6px; --r-m:10px; --r-l:12px; --r-xl:16px;
+  --nav:72px; --padt:120px; --padb:72px; --gut:24px; --bar:0px; --hgap:48px; --hpadb:64px;
+  --r-sm:2px;
+  --m-in:150ms; --m-out:120ms; --m-press:90ms; --m-panel:200ms;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-enter:cubic-bezier(.22,1,.36,1);
+  --t-h1:clamp(32px,2.4vw + 14px,48px); --t-h2:clamp(24px,.762vw + 21px,32px);
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141415; --surface:#17171a; --raised:#19191b; --ink:#ededed; --muted:#a1a1a8;
-  --line:#ededed14; --line-strong:#ededed40;
-  --accent:#78b8d3; --accent-hover:#9acbe0; --accent-ink:#0b1a21; --accent-soft:#1a2a31;
-  --foot-bg:#0f0f10; --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141415; --surface:#17171a; --raised:#19191b; --ink:#ededed; --muted:#a1a1a8;
-  --line:#ededed14; --line-strong:#ededed40;
-  --accent:#78b8d3; --accent-hover:#9acbe0; --accent-ink:#0b1a21; --accent-soft:#1a2a31;
-  --foot-bg:#0f0f10; --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark}
+@media (min-width:640px){:root{--gut:48px}}
+@media (min-width:1024px){:root{--gut:120px}}
+@media (max-width:639px){:root{--nav:56px;--padt:96px;--padb:48px;--hgap:24px;--hpadb:24px;--bar:calc(64px + env(safe-area-inset-bottom,0px))}}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-padding-top:80px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,36px)}
-h3{font-size:20px;font-weight:500}
+html{scroll-padding-top:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
+body{margin:0;background:var(--g-main);color:var(--ink);font:400 16px/26px var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;hyphens:auto}
+h1{font-size:var(--t-h1);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:var(--t-h2);line-height:1.25}
+h3{font-size:20px;line-height:28px;font-weight:400}
 p{margin:0}
-a{color:var(--accent);text-underline-offset:4px}
-a:hover{color:var(--accent-hover)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-s)}
-svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
-.lede{font-size:18px;line-height:1.6;color:var(--muted);max-width:56ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 20px;border-radius:var(--r-m);font:500 15px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}
-.btn:active{transform:scale(.98)}
-.btn.lg{min-height:48px;padding:0 24px}
-.btn.sm{min-height:36px;padding:0 16px}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{background:var(--accent-hover);color:var(--accent-ink)}
-.btn.outline{border-color:var(--line-strong);color:var(--ink);background:var(--raised)}
-.btn.outline:hover{border-color:var(--accent);color:var(--accent)}
-.textlink{display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none}
-.textlink svg{transition:transform 160ms var(--ease)}
-.textlink:hover svg{transform:translateX(4px)}
+.muted{color:var(--muted)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{width:min(100% - 2*var(--gut),1200px);margin-inline:auto}
+.measure{max-width:56ch}
+.label{font:500 13px/16px var(--body);color:var(--muted)}
+.skip-link{position:absolute;left:var(--gut);top:-96px;z-index:30;background:var(--ink);color:var(--g-main);padding:12px 16px;text-decoration:none}
+.skip-link:focus{top:12px}
 
-/* Barra utilitária e cabeçalho */
-.utility{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
-.utility .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:8px}
-.utility a{color:var(--muted);text-decoration:none;transition:color 160ms var(--ease)}
-.utility a:hover{color:var(--accent)}
-.utility nav{display:flex;gap:24px;flex-wrap:wrap}
-.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.site-header .wrap{display:flex;align-items:center;gap:24px;padding-block:12px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
-.logo svg{width:32px;height:32px;color:var(--accent);flex:none}
-.logo b{font:500 20px/1.1 var(--display);display:block}
-.logo small{font-size:13px;color:var(--muted)}
-.mainnav{display:flex;gap:24px;align-items:center}
-.mainnav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding-block:8px;border-bottom:2px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
-.mainnav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:var(--r-m);min-height:36px;padding:0 16px;font:500 15px var(--body);color:var(--ink);cursor:pointer;align-items:center;gap:8px}
+/* Botões: um só estilo, 48px, cantos de 2px */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-sm);font:500 16px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color var(--m-out) var(--ease),border-color var(--m-out) var(--ease),color var(--m-out) var(--ease),transform var(--m-out) var(--ease)}
+.btn--primary{background:var(--brand);color:var(--on-brand)}
+.btn--secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px);transition-duration:var(--m-in)}
+  .btn--primary:hover{background:var(--brand-deep)}
+  .btn--secondary:hover{background:#1d1b180f;border-color:var(--ink)}
+}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--m-out) var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
 
-/* Topo */
-.hero{position:relative;overflow:hidden;background:var(--scene);color:var(--scene-ink);isolation:isolate}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1b27f2 0%,#0f1b27c4 36%,#0f1b2700 58%)}
-.hero .wrap{padding-block:clamp(48px,8vw,96px) clamp(112px,13vw,144px)}
-.hero h1{font-size:clamp(36px,6vw,64px);font-weight:400;max-width:14ch}
-@media (min-width:720px){.hero h1{letter-spacing:-.02em}}
-.hero p{font-size:18px;color:var(--scene-muted);max-width:44ch;margin-top:24px}
-.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.hero .btn.primary{background:#ffffff;color:#0f1b27}
-.hero .btn.primary:hover{background:#e8edf0;color:#0f1b27}
-.hero .btn.ghost{border-color:#ffffff66;color:#fff}
-.hero .btn.ghost:hover{border-color:#fff;color:#fff}
+/* Ligações: o traço passa de cinza a tinta */
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line-strong);transition:text-decoration-color var(--m-out) var(--ease)}
+.link:hover{text-decoration-color:currentColor}
+.link svg{width:18px;height:18px;vertical-align:-4px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--m-out) var(--ease)}
+.link:hover svg{transform:translateX(3px)}
 
-/* Acesso rápido */
-.quick{position:relative;z-index:2;margin-top:clamp(-96px,-8vw,-64px)}
-.qgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:stretch}
-.qcard,.qlist{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow);min-width:0}
-.qcard{padding:32px;display:flex;flex-direction:column;gap:8px}
-.qcard.next{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.qcard .lbl{font-size:14px;font-weight:500;opacity:.85}
-.qcard .when{font:400 clamp(24px,3vw,32px)/1.15 var(--display);font-variant-numeric:tabular-nums}
-.qcard .what{opacity:.9}
-.qcard a{color:var(--accent-ink);font-weight:500;margin-top:auto;padding-top:16px;text-decoration:none}
-.qcard a:hover{text-decoration:underline}
-.qlist{overflow:hidden;display:grid;grid-auto-rows:1fr}
-.qlist a{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 24px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);transition:background-color 160ms var(--ease)}
-.qlist a:first-child{border-top:0}
-.qlist a:hover{background:var(--surface);color:var(--ink)}
-.qlist .ic{width:36px;height:36px;border-radius:var(--r-m);display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-.qlist b{display:block;font-weight:500}
-.qlist small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
-.qlist .go{color:var(--muted)}
+/* Cabeçalho: fixo, opaco, filete de 1px */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;height:var(--nav);background:var(--g-main);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.brand svg{width:32px;height:32px;color:var(--brand);flex:none}
+.brand b{font:400 20px/24px var(--display);white-space:nowrap}
+.mainnav{display:flex;gap:32px}
+.mainnav a{position:relative;font:500 15px/24px var(--body);text-decoration:none;padding-block:8px;white-space:nowrap}
+.mainnav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--m-out) var(--ease)}
+.mainnav a:hover::after{transform:scaleX(1);transition-duration:var(--m-in)}
+.nav__toggle{display:none;min-height:44px;min-width:44px;padding:0 16px;background:none;border:1px solid var(--line-strong);border-radius:var(--r-sm);font:500 15px var(--body);color:var(--ink);cursor:pointer}
 
-/* Secções */
-section.block{padding-block:clamp(64px,9vw,96px)}
-section.tint{background:var(--surface)}
-.head{display:grid;gap:16px;margin-bottom:40px;max-width:720px}
-.head.row{max-width:none;grid-template-columns:1fr auto;align-items:end}
+/* Secções: uma por ecrã, cada uma com o seu título no topo */
+.block,.hero,.closing{padding-top:var(--padt);padding-bottom:calc(var(--padb) + var(--bar))}
+@media (min-width:900px){.block,.closing{min-height:100svh}}
+.block h2{margin-bottom:48px}
+.alt{background:var(--g-alt)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.split > *{min-width:0}
+.col{display:grid;gap:24px;align-content:start}
+.col > h2{margin-bottom:24px}
 
-/* Versículo */
-.verse{text-align:center;padding-block:clamp(48px,8vw,80px);border-bottom:1px solid var(--line)}
-.verse .lbl{font-size:14px;color:var(--muted)}
-.verse blockquote{margin:16px auto 0;max-width:32ch;font:400 clamp(24px,3.4vw,32px)/1.3 var(--display);text-wrap:balance}
-.verse cite{display:block;margin-top:16px;font:500 15px var(--body);color:var(--accent);font-style:normal}
+/* Topo: faixa da marca, uma só ação */
+.hero{background:var(--brand);color:var(--on-brand);padding-top:calc(var(--nav) + var(--hgap));padding-bottom:calc(var(--hpadb) + var(--bar))}
+@media (min-width:900px){.hero{min-height:100svh}}
+.hero .split{align-items:start}
+.hero h1{max-width:14ch}
+.hero .lead{font-size:20px;line-height:30px;margin-top:24px;max-width:40ch}
+.hero .btn{margin-top:32px}
+.hero .btn--primary{background:var(--on-brand);color:var(--brand)}
+@media (hover:hover) and (pointer:fine){.hero .btn--primary:hover{background:#e9eef0}}
+.hero__art{margin:0;aspect-ratio:5/6;width:100%;max-width:588px;justify-self:end}
+.hero__art svg{width:100%;height:100%;display:block}
+
+/* Horários e local */
+.moment{font:400 clamp(48px,7vw,104px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 48px}
+.addr{font-size:20px;line-height:30px}
+.rows{list-style:none;margin:0;padding:0}
+.rows > li{border-top:1px solid var(--line)}
+.rows > li:last-child{border-bottom:1px solid var(--line)}
+.hours > li{display:grid;grid-template-columns:128px 64px 1fr;gap:16px;align-items:baseline;padding:12px 0}
+.hours .t{font-variant-numeric:tabular-nums;font-weight:500}
+.hours .n b{font-weight:500}
+.hours .n span{display:block;color:var(--muted)}
+.hours li.today .d{font-weight:500}
+.steps > li{display:grid;grid-template-columns:32px 1fr;gap:16px;padding:16px 0}
+.steps .num{font:400 20px/28px var(--display);font-variant-numeric:tabular-nums;color:var(--brand)}
+.steps p{color:var(--muted)}
 
 /* Quem somos */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
-.split > *{min-width:0}
-.figure{margin:0}
-.art{aspect-ratio:4/5;max-width:100%;border-radius:var(--r-xl);overflow:hidden;background:var(--scene)}
+.art{aspect-ratio:4/3;overflow:hidden;background:#1b2d3f}
 .art svg{width:100%;height:100%;display:block}
-.figure figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
-.prose{display:grid;gap:16px}
-.prose p{color:var(--muted);max-width:60ch}
-.values{list-style:none;margin:16px 0 0;padding:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;border-top:1px solid var(--line)}
-.values strong{display:block;font:500 20px/1.2 var(--display);margin-bottom:4px}
-.values span{color:var(--muted);font-size:15px}
+.values > li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:12px 0}
+.values b{font-weight:500}
+.values span{color:var(--muted)}
+.verse blockquote{margin:8px 0 0;font:400 24px/32px var(--display);max-width:32ch}
+.verse cite{display:block;margin-top:8px;font:500 14px/20px var(--body);font-style:normal;color:var(--brand)}
 
-/* Crenças */
-.beliefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-.beliefs details{border-top:1px solid var(--line)}
-.beliefs details:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
-.beliefs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;font:400 20px/1.3 var(--display)}
-.beliefs summary::-webkit-details-marker{display:none}
-.beliefs summary .pm{width:32px;height:32px;border-radius:var(--r-m);border:1px solid var(--line-strong);display:grid;place-items:center;flex:none;color:var(--accent);transition:transform 200ms var(--ease)}
-.beliefs details[open] .pm{transform:rotate(45deg)}
-.beliefs .body{padding-bottom:24px;color:var(--muted);display:grid;gap:8px;max-width:58ch}
-.beliefs .ref{font-size:14px;font-weight:500;color:var(--accent)}
-
-/* Primeira visita */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
-.steps li{counter-increment:s;padding-top:20px;border-top:1px solid var(--line-strong);display:grid;gap:8px;align-content:start}
-.steps li::before{content:"Passo " counter(s);font:500 14px var(--body);color:var(--accent)}
-.steps p{color:var(--muted);font-size:15px}
-
-/* Horários */
-.schedule{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,80px);align-items:start}
-.schedule > *{min-width:0}
-.times{list-style:none;margin:0;padding:0;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
-.times li{display:grid;grid-template-columns:128px 72px 1fr;gap:16px;align-items:baseline;padding:16px 24px;border-top:1px solid var(--line)}
-.times li:first-child{border-top:0}
-.times .day{font-weight:500}
-.times .t{font:500 20px var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
-.times .n b{display:block;font-weight:500}
-.times .n span{color:var(--muted);font-size:15px}
-.times .n .soon{display:inline;margin-left:8px;color:var(--accent);font-size:14px;font-weight:500}
-.times li.is-next{background:var(--accent-soft)}
-.place{display:grid;gap:16px}
-.place .addr{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
-.place .addr svg{color:var(--accent);margin-top:4px}
+/* Em que cremos: tudo aberto, sem acordeão */
+.beliefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.beliefs article{border-top:1px solid var(--line);padding:24px 24px 24px 0;display:grid;gap:8px;align-content:start}
+.beliefs article:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+.beliefs p{color:var(--muted);max-width:48ch}
+.beliefs .ref{font:500 14px/20px var(--body);color:var(--brand)}
 
 /* Ministérios */
-.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-bottom:1px solid var(--line)}
-.mrow{display:grid;grid-template-columns:36px 1fr;gap:16px;padding-block:24px;border-top:1px solid var(--line);min-width:0}
-.mrow .ic{width:36px;height:36px;border-radius:var(--r-m);display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-.mrow h3{font-size:24px;font-weight:400}
-.mrow p{color:var(--muted);font-size:15px;margin-top:4px}
+.head-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head-row h2{margin:0}
+.mlist{display:grid;grid-template-columns:1fr;align-content:start}
+.mlist article{border-top:1px solid var(--line);padding:16px 24px 16px 0;display:grid;gap:4px;align-content:start}
+.mlist article:last-child{border-bottom:1px solid var(--line)}
+#mensagens{margin-top:24px}
+.mlist p{color:var(--muted)}
 
 /* Agenda e pregações */
-.two{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,64px);align-items:start}
-.two > *{min-width:0}
-.events{list-style:none;margin:0;padding:0;display:grid}
-.events li{display:grid;grid-template-columns:72px 1fr;gap:20px;padding-block:20px;border-top:1px solid var(--line);align-items:center}
-.events li:last-child{border-bottom:1px solid var(--line)}
-.events .d{text-align:center;border:1px solid var(--line-strong);border-radius:var(--r-m);padding:8px 0;background:var(--raised)}
-.events .d b{display:block;font:400 28px/1 var(--display);font-variant-numeric:tabular-nums}
-.events .d span{font:500 13px var(--body);color:var(--accent)}
-.events p{color:var(--muted);font-size:15px}
-.watch{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;display:grid}
-.watch .screen{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;background:var(--scene)}
-.watch .screen a{width:64px;height:64px;border-radius:var(--r-l);display:grid;place-items:center;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;transition:background-color 160ms var(--ease)}
-.watch .screen a:hover{background:#ffffff33}
-.watch .screen svg{width:24px;height:24px}
-.watch .txt{padding:24px;display:grid;gap:8px}
-.watch p{color:var(--muted);font-size:15px}
+.events > li{display:grid;grid-template-columns:72px 1fr;gap:24px;padding:16px 0;align-items:start}
+.events .d b{display:block;font:400 32px/32px var(--display);font-variant-numeric:tabular-nums}
+.events .d span{font:500 13px/16px var(--body);color:var(--muted)}
+.events p{color:var(--muted)}
 
 /* Oração e ofertas */
-.care{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.panel{padding-block:32px 0;display:grid;gap:16px;align-content:start;min-width:0}
-.panel:first-child{padding-right:clamp(24px,5vw,64px)}
-.panel + .panel{padding-left:clamp(24px,5vw,64px);border-left:1px solid var(--line)}
-.panel h3{font-size:24px;font-weight:400}
-.panel > p{color:var(--muted)}
 form{display:grid;gap:16px}
-label{font-weight:500;font-size:15px;display:grid;gap:8px}
-input[type=text],textarea{font:inherit;color:var(--ink);background:var(--raised);border:1px solid var(--line-strong);border-radius:var(--r-m);padding:12px 16px;min-height:44px;width:100%}
+.field{display:grid;gap:8px}
+.field label{font:500 14px/20px var(--body)}
+input[type=text],textarea{font:400 16px/24px var(--body);color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:12px 16px;min-height:48px;width:100%}
 textarea{min-height:128px;resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
-.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--muted)}
-.check input{margin-top:4px;accent-color:var(--accent)}
-.result{border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r-m);padding:16px;display:grid;gap:12px}
-.result pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+[aria-invalid=true]{border-color:#a1341b}
+.field__error{font-size:14px;line-height:20px;color:#a1341b}
+.check{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.check input{margin-top:5px;accent-color:var(--brand)}
+.form__status{font-size:14px;line-height:20px;color:var(--muted)}
+.result{border:1px solid var(--brand);padding:16px;display:grid;gap:16px}
+.result pre{margin:0;white-space:pre-wrap;font:inherit}
 .result .row{display:flex;gap:12px;flex-wrap:wrap}
-.give{display:grid;gap:12px}
-.give .item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--raised)}
-.give .k{font:500 14px var(--body);color:var(--muted)}
-.give .v{grid-column:1;font-variant-numeric:tabular-nums;font-weight:500;word-break:break-all}
-.give .v.todo{font-weight:400;color:var(--muted)}
-.give button{grid-row:1/3;grid-column:2}
-.copy{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line-strong);border-radius:var(--r-s);min-height:36px;padding:0 12px;color:var(--ink);font:500 14px var(--body);cursor:pointer;transition:border-color 160ms var(--ease),color 160ms var(--ease)}
-.copy:hover{border-color:var(--accent);color:var(--accent)}
-.note{font-size:14px;color:var(--muted)}
+.copy{font:500 15px var(--body);background:none;border:1px solid var(--line-strong);border-radius:var(--r-sm);min-height:44px;padding:0 16px;color:var(--ink);cursor:pointer;transition:border-color var(--m-out) var(--ease),background-color var(--m-out) var(--ease)}
+@media (hover:hover) and (pointer:fine){.copy:hover{border-color:var(--ink);background:#1d1b180f}}
+.give > li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:12px 0}
+.give .v{font-variant-numeric:tabular-nums;font-weight:500;word-break:break-all}
 
-/* Contacto */
-.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.contact .c{display:grid;gap:8px;padding:24px 24px 0 0;align-content:start;min-width:0}
-.contact .c + .c{padding-left:24px;border-left:1px solid var(--line)}
-.contact .c svg.i{color:var(--accent)}
-.contact .c h3{font-size:20px}
-.contact .c p{color:var(--muted);word-break:break-word}
-.contact .c p.todo{opacity:.8}
+/* Rodapé que também fecha a página */
+.closing{background:var(--g-alt);display:flex}
+.closing .wrap{display:grid;grid-template-rows:auto 1fr;width:min(100% - 2*var(--gut),1200px)}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.contact > div{border-top:1px solid var(--line);padding:24px 24px 24px 0;display:grid;gap:8px;align-content:start}
+.contact p{color:var(--muted);word-break:break-word}
+.contact p a{color:var(--ink)}
+.directory{align-self:end;padding-top:64px}
+.directory .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;margin-bottom:48px}
+.directory h4{font:500 13px/16px var(--body);color:var(--muted);margin-bottom:12px}
+.directory ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.directory a{display:inline-block;padding-block:4px;text-decoration:none}
+.directory a:hover{text-decoration:underline;text-underline-offset:4px}
+.legal{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--muted)}
 
-/* Rodapé */
-footer{background:var(--foot-bg);color:var(--foot-muted);padding-block:64px 32px;font-size:15px}
-footer .top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
-footer .top > *{min-width:0}
-footer h4{font:500 14px var(--body);color:var(--foot-ink);margin-bottom:16px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer a{color:var(--foot-muted);text-decoration:none;transition:color 160ms var(--ease)}
-footer a:hover{color:var(--foot-ink)}
-footer .logo{color:var(--foot-ink)}
-footer .logo svg{color:var(--foot-ink)}
-footer .logo small{color:var(--foot-muted)}
-footer .about{margin-top:16px;max-width:36ch}
-footer .bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--foot-line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+/* Barra de ação no telemóvel */
+.actionbar{display:none}
 
-@media (max-width:980px){
-  .qgrid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr;row-gap:32px}
-  .schedule,.two,.split{grid-template-columns:1fr}
-  .art{aspect-ratio:16/10}
-  footer .top{grid-template-columns:1fr 1fr}
+/* Entrada do topo: uma vez ao carregar */
+@media (prefers-reduced-motion:no-preference){
+  [data-enter] .hero-text > *{animation:rise 520ms var(--ease-enter) both}
+  [data-enter] .hero-text > :nth-child(2){animation-delay:80ms}
+  [data-enter] .hero-text > :nth-child(3){animation-delay:140ms}
+  [data-enter] .hero__art{animation:settle 900ms var(--ease-enter) both}
 }
-@media (max-width:860px){
-  .menu-btn{display:inline-flex}
-  .mainnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
-  .mainnav.open{display:flex}
-  .mainnav a{padding:12px clamp(16px,4vw,40px);border-bottom:0}
-  .site-header .btn.primary{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(.98)}to{transform:none}}
+
+@media (max-width:1023px){
+  .split,.beliefs{grid-template-columns:1fr}
+  .split{row-gap:48px}
+  .beliefs article:nth-last-child(2){border-bottom:0}
+  .hero__art{max-width:420px;justify-self:start;aspect-ratio:5/6}
+  .contact,.directory .cols{grid-template-columns:1fr}
+  .contact > div{padding-right:0}
 }
-@media (max-width:640px){
-  .steps,.care,.contact,.beliefs,.values,.mlist{grid-template-columns:1fr}
-  .beliefs details:nth-last-child(2){border-bottom:0}
-  .head.row{grid-template-columns:1fr}
-  .times li{grid-template-columns:1fr auto;gap:4px 12px}
-  .times .day{grid-column:1}
-  .times .t{grid-column:2;grid-row:1}
-  .times .n{grid-column:1/3}
-  .panel:first-child{padding-right:0}
-  .panel + .panel{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:32px;padding-top:32px}
-  .contact .c,.contact .c + .c{padding:24px 0 0;border-left:0}
-  .contact .c + .c{margin-top:24px;border-top:1px solid var(--line)}
-  footer .top{grid-template-columns:1fr}
-  .hero::after{background:#0f1b27eb}
-  .qcard{padding:24px}
-  .utility .tag{display:none}
+@media (max-width:859px){
+  .mainnav{display:none}
+  .nav__toggle{display:inline-flex;align-items:center}
+  .nav.open .mainnav{display:flex;position:fixed;top:var(--nav);left:0;right:0;bottom:0;flex-direction:column;gap:0;background:var(--g-main);padding:0 var(--gut);overflow:auto}
+  .nav.open .mainnav a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font-size:18px}
+  .nav.open .mainnav a::after{display:none}
+}
+@media (max-width:639px){
+  body{font-size:16px}
+  h3{font-size:18px;line-height:26px}
+  .nav .btn{display:none}
+  .hero .lead{font-size:18px;line-height:28px}
+  .hero .btn{width:100%}
+  .hours > li{grid-template-columns:1fr auto;gap:4px 16px}
+  .hours .d{grid-column:1}
+  .hours .t{grid-column:2;grid-row:1}
+  .hours .n{grid-column:1/3}
+  .values > li{grid-template-columns:1fr}
+  .hero__art{max-width:300px}
+  .block h2{margin-bottom:32px}
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:block;padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom,0px));background:var(--g-main);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform var(--m-panel) var(--ease),visibility 0s linear var(--m-panel)}
+  .actionbar.show{transform:none;visibility:visible;transition-delay:0s}
+  .actionbar .btn{width:100%}
 }
 </style>
 <!--/head-->
 
-<div class="utility"><div class="wrap">
-  <span class="tag" data-bind="city"></span>
-  <nav aria-label="Ligações rápidas">
-    <a href="#oracao">Pedido de oração</a>
-    <a href="#contacto">Contacto</a>
-    <a data-href="facebook" target="_blank" rel="noopener">Facebook</a>
-  </nav>
-</div></div>
-
-<header class="site-header"><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Início">
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 29V14a10 10 0 0 1 20 0v15z"/><path d="M16 8.5v14M11.5 13.5h9"/><path d="M3 29h26"/></svg>
-    <span><b data-bind="name"></b><small data-bind="tagline"></small></span>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="skip-link" href="#top">Saltar para o conteúdo</a>
+  <a class="brand" href="#inicio" aria-label="Início">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 29V14a10 10 0 0 1 20 0v15z"/><path d="M16 8.5v14M11.5 13.5h9"/><path d="M3 29h26"/></svg>
+    <b data-bind="name"></b>
   </a>
   <nav class="mainnav" id="mainnav" aria-label="Principal">
-    <a href="#sobre">Quem somos</a>
-    <a href="#crencas">Em que cremos</a>
     <a href="#horarios">Horários</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#crencas">Crenças</a>
     <a href="#ministerios">Ministérios</a>
     <a href="#eventos">Agenda</a>
+    <a href="#oracao">Oração</a>
   </nav>
-  <a class="btn primary sm" href="#visita">Planear visita</a>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <a class="btn btn--primary" href="#horarios">Planear visita</a>
+  <button class="nav__toggle" id="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 </div></header>
 
-<main id="inicio">
-  <section class="hero">
-    <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs><clipPath id="arch"><path d="M800 470V215a110 110 0 0 1 220 0v255z"/></clipPath></defs>
-      <rect width="1200" height="640" fill="#0f1b27"/>
-      <g clip-path="url(#arch)">
-        <rect x="790" y="90" width="240" height="170" fill="#d9a441"/>
-        <rect x="790" y="260" width="120" height="120" fill="#ecc985"/>
-        <rect x="910" y="260" width="120" height="120" fill="#d9a441"/>
-        <rect x="790" y="380" width="120" height="100" fill="#d9a441"/>
-        <rect x="910" y="380" width="120" height="100" fill="#ecc985"/>
-      </g>
-      <g stroke="#0f1b27" stroke-linecap="square"><path d="M910 108v362" stroke-width="12"/><path d="M800 260h220" stroke-width="12"/><path d="M800 380h220" stroke-width="6"/></g>
-      <path d="M800 470V215a110 110 0 0 1 220 0v255z" fill="none" stroke="#0f1b27" stroke-width="14"/>
-      <rect x="784" y="470" width="252" height="14" fill="#0f1b27"/>
-    </svg>
-    <div class="wrap">
-      <h1>Uma igreja para a sua família</h1>
-      <p>Reunimo-nos em <span data-bind="city"></span> para adorar a Deus, estudar a Bíblia e servir a comunidade.</p>
-      <div class="actions">
-        <a class="btn primary lg" href="#visita">Planear visita</a>
-        <a class="btn ghost lg" href="#mensagens">Ver pregações</a>
+<main id="top">
+  <section class="hero" id="inicio" data-enter aria-labelledby="hero-h"><div class="wrap split">
+    <div class="hero-text">
+      <h1 id="hero-h"></h1>
+      <p class="lead">Adoramos a Deus, estudamos a Bíblia e servimos a comunidade.</p>
+      <a class="btn btn--primary" id="hero-cta" href="#horarios">Planear visita</a>
+    </div>
+    <figure class="hero__art">
+      <svg viewBox="0 0 588 706" role="img" aria-label="Janela de vitral em arco, em tons de âmbar">
+        <defs><clipPath id="arch"><path d="M134 650V240a160 160 0 0 1 320 0v410z"/></clipPath></defs>
+        <g clip-path="url(#arch)">
+          <rect x="120" y="60" width="348" height="250" fill="#d9a441"/>
+          <rect x="120" y="310" width="174" height="170" fill="#f0d08c"/>
+          <rect x="294" y="310" width="174" height="170" fill="#d9a441"/>
+          <rect x="120" y="480" width="174" height="180" fill="#d9a441"/>
+          <rect x="294" y="480" width="174" height="180" fill="#f0d08c"/>
+        </g>
+        <g stroke="#1b5e7a" stroke-linecap="square"><path d="M294 70v580" stroke-width="12"/><path d="M130 310h328" stroke-width="12"/><path d="M130 480h328" stroke-width="8"/></g>
+        <path d="M134 650V240a160 160 0 0 1 320 0v410z" fill="none" stroke="#1b5e7a" stroke-width="14"/>
+        <rect x="114" y="650" width="360" height="18" fill="#144a61"/>
+      </svg>
+    </figure>
+  </div></section>
+
+  <section class="block" id="horarios" data-place="visit"><div class="wrap">
+    <h2>Horários e local</h2>
+    <p class="moment" id="moment"></p>
+    <div class="split">
+      <div class="col">
+        <p class="addr" id="addr-text" hidden></p>
+        <ul class="rows hours" id="times" data-assumed></ul>
+        <p id="dir-wrap" hidden><a class="btn btn--secondary" id="dir-link" target="_blank" rel="noopener">Ver como chegar</a></p>
+      </div>
+      <div class="col">
+        <h3>O que esperar num domingo</h3>
+        <ol class="rows steps" id="steps"></ol>
       </div>
     </div>
-  </section>
-
-  <div class="quick"><div class="wrap qgrid">
-    <div class="qcard next" aria-live="polite">
-      <span class="lbl">Próximo culto</span>
-      <span class="when" id="next-when"></span>
-      <span class="what" id="next-what"></span>
-      <a href="#horarios">Todos os horários</a>
-    </div>
-    <div class="qlist">
-      <a href="#visita"><span class="ic" data-icon="door"></span><span><b>Primeira visita</b><small>O que esperar num domingo</small></span><span class="go" data-icon="arrow"></span></a>
-      <a href="#oracao"><span class="ic" data-icon="heart"></span><span><b>Pedido de oração</b><small>Escreva o pedido e envie à equipa</small></span><span class="go" data-icon="arrow"></span></a>
-      <a href="#ofertas"><span class="ic" data-icon="gift"></span><span><b>Dízimos e ofertas</b><small>Dados para contribuir</small></span><span class="go" data-icon="arrow"></span></a>
-    </div>
-  </div></div>
-
-  <section class="verse"><div class="wrap">
-    <span class="lbl">Versículo do dia</span>
-    <blockquote id="verse-text"></blockquote>
-    <cite id="verse-ref"></cite>
   </div></section>
 
   <section class="block" id="sobre"><div class="wrap split">
-    <figure class="figure">
-      <div class="art">
-        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="500" fill="#1b2d3f"/>
-          <circle cx="200" cy="330" r="64" fill="#d9a441"/>
-          <path d="M0 380 C80 350 140 360 200 372 S330 356 400 346 V500 H0Z" fill="#24384a"/>
-          <path d="M0 420 C90 400 170 412 240 420 S350 410 400 404 V500 H0Z" fill="#14222f"/>
-          <g fill="#14222f"><path d="M168 372V300l32-30 32 30v72z"/><path d="M196 270v-38M188 246h16" stroke="#14222f" stroke-width="5"/></g>
-          <path d="M193 372v-26a7 7 0 0 1 14 0v26z" fill="#ecc985"/>
-          <rect x="178" y="308" width="8" height="14" rx="4" fill="#ecc985"/><rect x="214" y="308" width="8" height="14" rx="4" fill="#ecc985"/>
-        </svg>
-      </div>
-      <figcaption>“Eu e a minha casa serviremos ao Senhor.” Josué 24:15</figcaption>
-    </figure>
-    <div class="prose">
+    <div class="col">
       <h2>Quem somos</h2>
-      <p>Somos uma comunidade cristã que se reúne para adorar a Deus, estudar a Bíblia e servir o próximo. Há famílias, jovens e crianças.</p>
-      <p>Acreditamos que a igreja é mais do que um edifício. É um lugar onde as pessoas são conhecidas pelo nome e onde ninguém caminha sozinho.</p>
-      <ul class="values" id="values"></ul>
+      <p class="measure">Somos uma comunidade cristã que se reúne para adorar a Deus, estudar a Bíblia e servir o próximo. Há famílias, jovens e crianças.</p>
+      <p class="measure">Acreditamos que a igreja é mais do que um edifício. É um lugar onde as pessoas são conhecidas pelo nome e onde ninguém caminha sozinho.</p>
+      <ul class="rows values" id="values"></ul>
+      <div class="verse">
+        <span class="label">Versículo do dia</span>
+        <blockquote id="verse-text"></blockquote>
+        <cite id="verse-ref"></cite>
+      </div>
+    </div>
+    <div class="art" role="img" aria-label="Igreja ao entardecer, em desenho">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="#1b2d3f"/>
+        <circle cx="200" cy="168" r="52" fill="#d9a441"/>
+        <path d="M0 220 C80 195 140 205 200 215 S330 200 400 192 V300H0Z" fill="#24384a"/>
+        <path d="M0 255 C90 240 170 250 240 255 S350 247 400 243 V300H0Z" fill="#14222f"/>
+        <path d="M168 232V166l32-28 32 28v66z" fill="#14222f"/>
+        <path d="M200 138v-30M192 118h16" stroke="#14222f" stroke-width="5"/>
+        <path d="M193 232v-22a7 7 0 0 1 14 0v22z" fill="#ecc985"/>
+      </svg>
     </div>
   </div></section>
 
-  <section class="block tint" id="crencas"><div class="wrap">
-    <div class="head">
-      <h2>Em que cremos</h2>
-      <p class="lede">A nossa fé assenta na Bíblia Sagrada. Estes são os pontos centrais.</p>
-    </div>
+  <section class="block alt" id="crencas"><div class="wrap">
+    <h2>Em que cremos</h2>
     <div class="beliefs" id="beliefs"></div>
   </div></section>
 
-  <section class="block" id="visita"><div class="wrap">
-    <div class="head">
-      <h2>Primeira visita</h2>
-      <p class="lede">Entrar numa igreja pela primeira vez gera dúvidas. É assim que costuma ser um domingo.</p>
-    </div>
-    <ol class="steps" id="steps"></ol>
-  </div></section>
-
-  <section class="block tint" id="horarios"><div class="wrap schedule">
-    <div class="place">
-      <h2>Horários e local</h2>
-      <p class="lede">As reuniões são abertas a todos.</p>
-      <p class="addr"><svg class="i" viewBox="0 0 24 24" data-icon-inline="pin"></svg><span id="addr-text"></span></p>
-      <p><a class="textlink" id="maps-link" target="_blank" rel="noopener">Abrir no Google Maps <svg class="i" viewBox="0 0 24 24" data-icon-inline="arrow"></svg></a></p>
-    </div>
-    <ul class="times" id="times"></ul>
-  </div></section>
-
   <section class="block" id="ministerios"><div class="wrap">
-    <div class="head row">
-      <h2>Ministérios</h2>
-      <a class="textlink" data-href="facebook" target="_blank" rel="noopener">Acompanhe no Facebook <svg class="i" viewBox="0 0 24 24" data-icon-inline="arrow"></svg></a>
+    <div class="head-row">
+      <h2>Ministérios e agenda</h2>
+      <a class="link" data-href="facebook" target="_blank" rel="noopener">Acompanhar no Facebook <svg viewBox="0 0 24 24" data-icon-inline="arrow" aria-hidden="true"></svg></a>
     </div>
-    <div class="mlist" id="ministries"></div>
-  </div></section>
-
-  <section class="block tint" id="eventos"><div class="wrap two">
-    <div>
-      <div class="head"><h2>Agenda</h2></div>
-      <ul class="events" id="events"></ul>
-    </div>
-    <div id="mensagens">
-      <div class="head"><h2>Pregações</h2></div>
-      <div class="watch">
-        <div class="screen"><a data-href="facebook" target="_blank" rel="noopener" aria-label="Ver pregações no Facebook"><svg class="i" viewBox="0 0 24 24" data-icon-inline="play"></svg></a></div>
-        <div class="txt">
-          <h3>Mensagens e transmissões</h3>
-          <p>Ouça as pregações e veja as transmissões em direto na página do Facebook da igreja.</p>
-          <a class="textlink" data-href="facebook" target="_blank" rel="noopener">Ver no Facebook <svg class="i" viewBox="0 0 24 24" data-icon-inline="arrow"></svg></a>
+    <div class="split">
+      <div class="mlist" id="ministries"></div>
+      <div class="col" id="eventos">
+        <h3>Agenda</h3>
+        <ul class="rows events" id="events" data-assumed></ul>
+        <div id="mensagens" class="col">
+          <h3>Pregações</h3>
+          <p class="measure">Ouça as mensagens de domingo e veja as transmissões em direto na página do Facebook da igreja.</p>
+          <p><a class="btn btn--secondary" data-href="facebook" target="_blank" rel="noopener">Ver pregações</a></p>
         </div>
       </div>
     </div>
   </div></section>
 
   <section class="block" id="oracao"><div class="wrap">
-    <div class="head">
-      <h2>Oração e ofertas</h2>
-    </div>
-    <div class="care">
-      <div class="panel">
+    <h2>Oração e ofertas</h2>
+    <div class="split">
+      <div class="col">
         <h3>Pedido de oração</h3>
-        <p>Escreva o pedido. Preparamos a mensagem para a enviar à equipa de oração pelo WhatsApp.</p>
-        <form id="prayer-form">
-          <label for="pr-name">Nome <input type="text" id="pr-name" placeholder="Opcional" autocomplete="name"></label>
-          <label for="pr-text">Pedido <textarea id="pr-text" required></textarea></label>
-          <label class="check" for="pr-private"><input type="checkbox" id="pr-private"> Prefiro que este pedido fique apenas com o pastor</label>
-          <div><button class="btn primary" type="submit">Preparar pedido</button></div>
+        <p class="measure muted">Escreva o pedido. Preparamos a mensagem para a enviar à equipa de oração.</p>
+        <form id="prayer-form" novalidate>
+          <div class="field"><label for="pr-name">Nome</label><input type="text" id="pr-name" autocomplete="name"></div>
+          <div class="field"><label for="pr-text">Pedido de oração</label><textarea id="pr-text" aria-describedby="pr-err"></textarea><p class="field__error" id="pr-err" hidden></p></div>
+          <label class="check" for="pr-private"><input type="checkbox" id="pr-private"> Prefiro que o pedido fique apenas com o pastor</label>
+          <div><button class="btn btn--primary" type="submit">Preparar pedido</button></div>
+          <p class="form__status" role="status" id="pr-status"></p>
         </form>
         <div class="result" id="pr-result" hidden>
           <pre id="pr-msg"></pre>
           <div class="row" id="pr-actions"></div>
         </div>
       </div>
-      <div class="panel" id="ofertas">
+      <div class="col" id="ofertas">
         <h3>Dízimos e ofertas</h3>
-        <p>“Cada um contribua segundo propôs no seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria.” 2 Coríntios 9:7</p>
-        <div class="give" id="give"></div>
-        <p class="note">Depois da transferência, envie o comprovativo à tesouraria para registo.</p>
+        <p class="measure muted">“Cada um contribua segundo propôs no seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria.” 2 Coríntios 9:7</p>
+        <ul class="rows give" id="give" hidden></ul>
+        <p id="give-note" class="measure">Para contribuir, fale com a equipa da igreja. <a class="link" href="#contacto">Ver contactos</a></p>
       </div>
     </div>
   </div></section>
-
-  <section class="block tint" id="contacto"><div class="wrap">
-    <div class="head"><h2>Contacto</h2></div>
-    <div class="contact" id="contact"></div>
-  </div></section>
 </main>
 
-<footer><div class="wrap">
-  <div class="top">
-    <div>
-      <a class="logo" href="#inicio">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 29V14a10 10 0 0 1 20 0v15z"/><path d="M16 8.5v14M11.5 13.5h9"/><path d="M3 29h26"/></svg>
-        <span><b data-bind="name"></b><small data-bind="tagline"></small></span>
-      </a>
-      <p class="about" id="foot-about"></p>
-    </div>
-    <div><h4>Igreja</h4><ul><li><a href="#sobre">Quem somos</a></li><li><a href="#crencas">Em que cremos</a></li><li><a href="#ministerios">Ministérios</a></li></ul></div>
-    <div><h4>Participar</h4><ul><li><a href="#visita">Primeira visita</a></li><li><a href="#horarios">Horários</a></li><li><a href="#eventos">Agenda</a></li><li><a href="#oracao">Pedido de oração</a></li></ul></div>
-    <div><h4>Seguir</h4><ul><li><a data-href="facebook" target="_blank" rel="noopener">Facebook</a></li><li><a href="#mensagens">Pregações</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+<footer class="closing" id="contacto"><div class="wrap">
+  <div>
+    <h2 style="margin-bottom:48px">Contacto</h2>
+    <div class="contact" id="contact"></div>
   </div>
-  <div class="bottom"><span id="copyright"></span><span data-bind="city"></span></div>
+  <div class="directory">
+    <div class="cols">
+      <div><h4>Igreja</h4><ul><li><a href="#sobre">Quem somos</a></li><li><a href="#crencas">Em que cremos</a></li><li><a href="#ministerios">Ministérios</a></li></ul></div>
+      <div><h4>Participar</h4><ul><li><a href="#horarios">Horários</a></li><li><a href="#eventos">Agenda</a></li><li><a href="#oracao">Pedido de oração</a></li></ul></div>
+      <div><h4>Seguir</h4><ul><li><a data-href="facebook" target="_blank" rel="noopener">Facebook</a></li><li><a href="#mensagens">Pregações</a></li></ul></div>
+    </div>
+    <div class="legal"><span id="copyright"></span><span data-bind="city"></span></div>
+  </div>
 </div></footer>
+
+<nav class="actionbar" id="actionbar" aria-label="Ação principal"><a class="btn btn--primary" href="#horarios">Planear visita</a></nav>
 
 <script>
 /* ============================================================
    CONTEÚDO DO SITE: edite apenas este bloco.
-   Texto vazio ou marcado [EDITAR] ainda não é dado real da igreja.
-   Campos vazios aparecem no site como "A confirmar".
+   Dados marcados [EDITAR] ainda não são dados reais da igreja.
+   Campos vazios não aparecem no site.
    ============================================================ */
 const CONFIG = {
   name: "Nossa Igreja",                       // [EDITAR] nome oficial
-  tagline: "Igreja Cristã",                   // [EDITAR] denominação ou lema curto
-  city: "Luanda, Angola",                     // [EDITAR]
-  address: "",                                // [EDITAR] rua, bairro, município
-  mapsQuery: "Luanda, Angola",                // [EDITAR] morada para o Google Maps
+  tagline: "Igreja cristã",                   // [EDITAR] o que é, em duas ou três palavras
+  city: "Luanda, Angola",                     // [EDITAR] bairro ou município, cidade
+  address: "",                                // [EDITAR] rua e bairro, sem número de porta
+  mapsQuery: "",                              // [EDITAR] rua e bairro para a pesquisa no mapa
   facebook: "https://web.facebook.com/profile.php?id=100072271241737",
   whatsapp: "",                               // [EDITAR] ex.: "244923000000"
   phone: "",                                  // [EDITAR] ex.: "+244 923 000 000"
@@ -523,16 +434,17 @@ const CONFIG = {
     { t: "Comunhão", d: "No fim, fique para conhecer o pastor e outras famílias." }
   ],
   ministries: [
-    { n: "Louvor", d: "Músicos e cantores que conduzem a igreja na adoração.", icon: "music" },
-    { n: "Crianças", d: "Ensino bíblico para crianças, durante o culto.", icon: "child" },
-    { n: "Jovens", d: "Uma geração a crescer na fé e no propósito.", icon: "flame" },
-    { n: "Mulheres", d: "Partilha, oração e discipulado entre irmãs.", icon: "people" },
-    { n: "Homens", d: "Formação de maridos, pais e líderes cristãos.", icon: "book" },
-    { n: "Ação Social", d: "Apoio a famílias em necessidade.", icon: "hands" }
+    { n: "Louvor", d: "Músicos e cantores que conduzem a igreja na adoração." },
+    { n: "Crianças", d: "Ensino bíblico para crianças, durante o culto." },
+    { n: "Jovens", d: "Uma geração a crescer na fé e no propósito." },
+    { n: "Mulheres", d: "Partilha, oração e discipulado entre irmãs." },
+    { n: "Homens", d: "Formação de maridos, pais e líderes cristãos." },
+    { n: "Ação Social", d: "Apoio a famílias em necessidade." }
   ],
   events: [                                   // [EDITAR] formato AAAA-MM-DD, datas de exemplo
-    { date: "2026-11-22", t: "Dia da Família", p: "Culto e almoço partilhado" },
-    { date: "2026-12-24", t: "Celebração de Natal", p: "Templo principal · 18:00" }
+    { date: "2026-12-24", t: "Celebração de Natal", p: "Templo principal · 18:00" },
+    { date: "2026-12-31", t: "Vigília de fim de ano", p: "Templo principal · 22:00" },
+    { date: "2027-01-17", t: "Dia da Família", p: "Culto e almoço partilhado" }
   ],
   verses: [
     ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"],
@@ -548,69 +460,40 @@ const CONFIG = {
   ]
 };
 
-const ICONS = {
-  door:'<path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3 21h18"/><path d="M14.5 12v.01"/>',
-  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
-  gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11"/><path d="M12 9C10.5 6 7 5.5 7 7.6 7 9 9.8 9 12 9zm0 0c1.5-3 5-3.5 5-1.4C17 9 14.2 9 12 9z"/>',
-  music:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
-  child:'<circle cx="12" cy="5.5" r="2.5"/><path d="M12 9v6M7.5 11.5 12 10l4.5 1.5M9.5 21l2.5-6 2.5 6"/>',
-  flame:'<path d="M12 21c-3.6 0-6-2.4-6-5.5 0-3.4 2.6-5.2 3-9.5 2.6 1.3 4.2 3.6 4.2 6.2 1-.5 1.7-1.6 1.9-2.9 1.6 1.5 2.9 3.7 2.9 6.2 0 3.1-2.4 5.5-6 5.5z"/>',
-  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.2A4 4 0 0 1 21 18"/>',
-  book:'<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/>',
-  hands:'<path d="M12 12.5s-3.5-2.2-3.5-4.7A2 2 0 0 1 12 6.6a2 2 0 0 1 3.5 1.2c0 2.5-3.5 4.7-3.5 4.7z"/><path d="M2.5 15.5H6l3.2 2h4.3a1.3 1.3 0 0 0 0-2.6H10"/><path d="M13.5 17.5 19 15a1.4 1.4 0 0 1 1.3 2.4L14 21H6"/>',
-  play:'<path d="M8 5.5v13l11-6.5z"/>',
-  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  phone:'<path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
-  chat:'<path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7z"/>',
-  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
-  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
-  plus:'<path d="M12 6v12M6 12h12"/>',
-  fb:'<path d="M14 8.5h2.5V5H14a4 4 0 0 0-4 4v2H8v3.5h2V21h3.5v-6.5H16l.5-3.5h-3V9.2c0-.4.3-.7.7-.7z"/>'
-};
-const svg = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const ARROW = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const DAYS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
 const MON = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const TODO = "A confirmar";
+const osm = (q) => "https://www.openstreetmap.org/search?query=" + encodeURIComponent(q);
 
-document.title = CONFIG.name;
+document.title = `${CONFIG.name}: ${CONFIG.tagline.toLowerCase()} em ${CONFIG.city.split(",")[0]}`;
 document.querySelectorAll("[data-bind]").forEach((el) => (el.textContent = CONFIG[el.dataset.bind]));
 document.querySelectorAll('[data-href="facebook"]').forEach((el) => (el.href = CONFIG.facebook));
-document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = svg(el.dataset.icon)));
-document.querySelectorAll("[data-icon-inline]").forEach((el) => (el.innerHTML = ICONS[el.dataset.iconInline]));
-$("#addr-text").textContent = CONFIG.address || "Morada a confirmar";
-$("#maps-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery);
-$("#foot-about").textContent = `${CONFIG.tagline} em ${CONFIG.city}.`;
+document.querySelectorAll("[data-icon-inline]").forEach((el) => (el.innerHTML = ARROW));
+$("#hero-h").textContent = `${CONFIG.tagline} em ${CONFIG.city}`;
 $("#copyright").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
+const district = CONFIG.city.split(",")[0];
+$("#moment").textContent = district;
+
+// Morada e direções: só com rua; só a cidade não abre mapa
+if (CONFIG.address) {
+  $("#addr-text").textContent = CONFIG.address; $("#addr-text").hidden = false;
+  $("#dir-link").href = osm(CONFIG.mapsQuery || CONFIG.address); $("#dir-wrap").hidden = false;
+}
 
 // Menu móvel
-const menuBtn = $("#menu-btn"), nav = $("#mainnav");
-menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
-nav.addEventListener("click", (e) => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+const nav = $("#nav"), menuBtn = $("#menu-btn");
+const setMenu = (open) => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : ""; };
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+$("#mainnav").addEventListener("click", (e) => { if (e.target.tagName === "A") setMenu(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-// Próximo culto
-function nextService(now = new Date()) {
-  let best = null;
-  CONFIG.services.forEach((s, i) => {
-    const [h, m] = s.time.split(":").map(Number);
-    const d = new Date(now); d.setHours(h, m, 0, 0);
-    let add = (s.day - now.getDay() + 7) % 7;
-    if (add === 0 && d <= now) add = 7;
-    d.setDate(d.getDate() + add);
-    if (!best || d < best.d) best = { d, s, i };
-  });
-  return best;
-}
-const nx = nextService();
-if (nx) {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const diff = Math.round((new Date(nx.d).setHours(0, 0, 0, 0) - today) / 864e5);
-  const label = diff === 0 ? "Hoje" : diff === 1 ? "Amanhã" : `${DAYS[nx.d.getDay()].split("-")[0]}, ${nx.d.getDate()} de ${MONTHS[nx.d.getMonth()]}`;
-  $("#next-when").textContent = `${label} · ${nx.s.time}`;
-  $("#next-what").textContent = nx.s.name;
+// Barra de ação no telemóvel: aparece quando o botão do topo sai do ecrã
+const bar = $("#actionbar"), heroCta = $("#hero-cta");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(([en]) => bar.classList.toggle("show", !en.isIntersecting && en.boundingClientRect.top < 0), { threshold: 0 });
+  io.observe(heroCta);
 }
 
 // Versículo do dia
@@ -619,53 +502,62 @@ const [vt, vr] = CONFIG.verses[doy % CONFIG.verses.length];
 $("#verse-text").textContent = `“${vt}”`;
 $("#verse-ref").textContent = vr;
 
-$("#values").innerHTML = CONFIG.values.map((v) => `<li><strong>${esc(v.t)}</strong><span>${esc(v.d)}</span></li>`).join("");
-$("#beliefs").innerHTML = CONFIG.beliefs.map((b, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(b.t)}<span class="pm">${svg("plus")}</span></summary><div class="body"><p>${esc(b.d)}</p><span class="ref">${esc(b.r)}</span></div></details>`).join("");
-$("#steps").innerHTML = CONFIG.steps.map((s) => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("");
+$("#values").innerHTML = CONFIG.values.map((v) => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join("");
+$("#beliefs").innerHTML = CONFIG.beliefs.map((b) => `<article><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><span class="ref">${esc(b.r)}</span></article>`).join("");
+$("#steps").innerHTML = CONFIG.steps.map((s, i) => `<li><span class="num">${i + 1}</span><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></li>`).join("");
+const today = new Date().getDay();
 $("#times").innerHTML = [...CONFIG.services].sort((a, b) => ((a.day + 6) % 7) - ((b.day + 6) % 7) || a.time.localeCompare(b.time))
-  .map((s) => `<li class="${nx && s === nx.s ? "is-next" : ""}"><span class="day">${DAYS[s.day]}</span><span class="t">${esc(s.time)}</span><span class="n"><b>${esc(s.name)}${nx && s === nx.s ? '<span class="soon">Próximo</span>' : ""}</b><span>${esc(s.note)}</span></span></li>`).join("");
-$("#ministries").innerHTML = CONFIG.ministries.map((m) => `<article class="mrow"><span class="ic">${svg(m.icon)}</span><div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div></article>`).join("");
+  .map((s) => `<li class="${s.day === today ? "today" : ""}"><span class="d">${DAYS[s.day]}</span><span class="t">${esc(s.time)}</span><span class="n"><b>${esc(s.name)}</b><span>${esc(s.note)}</span></span></li>`).join("");
+$("#ministries").innerHTML = CONFIG.ministries.map((m) => `<article><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></article>`).join("");
 
 const todayISO = new Date().toISOString().slice(0, 10);
 const upcoming = CONFIG.events.filter((e) => e.date >= todayISO).sort((a, b) => a.date.localeCompare(b.date));
 $("#events").innerHTML = upcoming.length
   ? upcoming.map((e) => { const d = new Date(e.date + "T00:00:00"); return `<li><div class="d"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><div><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p></div></li>`; }).join("")
-  : `<li><div></div><p>Sem eventos agendados. Acompanhe as novidades no <a href="${CONFIG.facebook}" target="_blank" rel="noopener">Facebook</a>.</p></li>`;
+  : `<li><p>Sem eventos agendados. Veja as novidades no <a class="link" href="${CONFIG.facebook}" target="_blank" rel="noopener">Facebook</a>.</p></li>`;
 
 // Copiar
 async function copyText(text, btn) {
-  const old = btn.innerHTML;
-  try { await navigator.clipboard.writeText(text); btn.innerHTML = "Copiado"; }
-  catch { const r = document.createRange(); const t = btn.closest(".item,.result")?.querySelector(".v,pre"); if (t) { r.selectNodeContents(t); getSelection().removeAllRanges(); getSelection().addRange(r); } btn.innerHTML = "Selecionado, use Ctrl+C"; }
-  setTimeout(() => (btn.innerHTML = old), 2200);
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copiado"; }
+  catch { const r = document.createRange(); const t = btn.closest("li,.result")?.querySelector(".v,pre"); if (t) { r.selectNodeContents(t); getSelection().removeAllRanges(); getSelection().addRange(r); } btn.textContent = "Selecionado, use Ctrl+C"; }
+  setTimeout(() => (btn.textContent = old), 2200);
 }
-$("#give").innerHTML = CONFIG.giving.map((g, i) => g.v
-  ? `<div class="item"><span class="k">${esc(g.k)}</span><span class="v">${esc(g.v)}</span><button class="copy" type="button" data-copy="${i}">${svg("copy")}Copiar</button></div>`
-  : `<div class="item"><span class="k">${esc(g.k)}</span><span class="v todo">${TODO}</span></div>`).join("");
-$("#give").addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copyText(CONFIG.giving[b.dataset.copy].v, b); });
+const gives = CONFIG.giving.filter((g) => g.v);
+if (gives.length) {
+  $("#give").innerHTML = gives.map((g, i) => `<li><div><span class="label">${esc(g.k)}</span><div class="v">${esc(g.v)}</div></div><button class="copy" type="button" data-copy="${i}" aria-label="Copiar ${esc(g.k)}">Copiar</button></li>`).join("");
+  $("#give").hidden = false; $("#give-note").hidden = true;
+  $("#give").addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copyText(gives[b.dataset.copy].v, b); });
+}
 
-// Pedido de oração
+// Pedido de oração: validação ao enviar, erro sob o campo
+const prText = $("#pr-text"), prErr = $("#pr-err"), prStatus = $("#pr-status");
 $("#prayer-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const name = $("#pr-name").value.trim(), text = $("#pr-text").value.trim();
-  if (!text) return;
+  const name = $("#pr-name").value.trim(), text = prText.value.trim();
+  if (!text) {
+    prText.setAttribute("aria-invalid", "true"); prErr.textContent = "Escreva o pedido de oração"; prErr.hidden = false;
+    prStatus.textContent = "1 campo por preencher"; prText.focus(); return;
+  }
+  prText.removeAttribute("aria-invalid"); prErr.hidden = true; prStatus.textContent = "";
   const msg = `Pedido de oração${name ? " de " + name : ""}${$("#pr-private").checked ? " (apenas para o pastor)" : ""}:\n\n${text}`;
   $("#pr-msg").textContent = msg;
   const acts = [];
-  if (CONFIG.whatsapp) acts.push(`<a class="btn primary" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${svg("chat")}Enviar pelo WhatsApp</a>`);
-  acts.push(`<button class="copy" type="button" id="pr-copy">${svg("copy")}Copiar texto</button>`);
-  acts.push(`<a class="btn outline" href="${CONFIG.facebook}" target="_blank" rel="noopener">Abrir Facebook</a>`);
+  if (CONFIG.whatsapp) acts.push(`<a class="btn btn--primary" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>`);
+  acts.push(`<button class="copy" type="button" id="pr-copy">Copiar texto</button>`);
+  acts.push(`<a class="btn btn--secondary" href="${CONFIG.facebook}" target="_blank" rel="noopener">Abrir Facebook</a>`);
   $("#pr-actions").innerHTML = acts.join("");
   $("#pr-copy").addEventListener("click", (ev) => copyText(msg, ev.currentTarget));
   $("#pr-result").hidden = false;
 });
 
-// Contacto
+// Contacto: só o que existe
 const lines = [CONFIG.phone, CONFIG.email].filter(Boolean);
+const fb = `<a class="link" href="${CONFIG.facebook}" target="_blank" rel="noopener">Abrir a página <svg viewBox="0 0 24 24" aria-hidden="true">${ARROW}</svg></a>`;
 const contacts = [
-  { icon: "pin", t: "Morada", d: CONFIG.address ? esc(CONFIG.address) : "", link: `<a class="textlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}" target="_blank" rel="noopener">Ver no mapa ${svg("arrow")}</a>` },
-  { icon: "phone", t: "Telefone e e-mail", d: lines.map(esc).join("<br>"), link: CONFIG.whatsapp ? `<a class="textlink" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp ${svg("arrow")}</a>` : "" },
-  { icon: "fb", t: "Facebook", d: "Novidades, fotos e transmissões.", link: `<a class="textlink" href="${CONFIG.facebook}" target="_blank" rel="noopener">Abrir a página ${svg("arrow")}</a>` }
+  { t: "Visite-nos", d: CONFIG.address ? esc(CONFIG.address) : "Veja os horários de culto.", link: CONFIG.address ? `<a class="link" href="${osm(CONFIG.mapsQuery || CONFIG.address)}" target="_blank" rel="noopener">Ver como chegar <svg viewBox="0 0 24 24" aria-hidden="true">${ARROW}</svg></a>` : `<a class="link" href="#horarios">Ver horários <svg viewBox="0 0 24 24" aria-hidden="true">${ARROW}</svg></a>` },
+  { t: "Fale connosco", d: lines.length ? lines.map(esc).join("<br>") : "Escreva-nos um pedido de oração.", link: CONFIG.whatsapp ? `<a class="link" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">Abrir WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true">${ARROW}</svg></a>` : `<a class="link" href="#oracao">Escrever pedido <svg viewBox="0 0 24 24" aria-hidden="true">${ARROW}</svg></a>` },
+  { t: "Facebook", d: "Novidades, fotos e transmissões.", link: fb }
 ];
-$("#contact").innerHTML = contacts.map((c) => `<div class="c">${svg(c.icon)}<h3>${c.t}</h3><p${c.d ? "" : ' class="todo"'}>${c.d || TODO}</p>${c.link}</div>`).join("");
+$("#contact").innerHTML = contacts.map((c) => `<div><h3>${c.t}</h3><p>${c.d}</p><p>${c.link}</p></div>`).join("");
 </script>
